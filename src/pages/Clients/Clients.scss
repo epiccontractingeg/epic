@@ -1,0 +1,274 @@
+@import '../../styles/variables.scss';
+
+.clients-page {
+  .page-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: $white;
+    margin-top: 70px; // Account for fixed navbar
+    contain: layout style paint; // Performance optimization
+    
+    // Placeholder background until image is added
+    background-color: $black;
+    
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, $black, rgba($epic-blue-dark, 0.3));
+    }
+    
+    &-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 $spacing-md;
+      
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-sm;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 3rem;
+        }
+        
+        .highlight {
+          color: $primary-color;
+        }
+      }
+      
+      p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+  
+  .clients-logos {
+    background-color: $white;
+    
+    .logos-slider {
+      background: white;
+      box-shadow: 0 8px 25px rgba($black, 0.08);
+      height: 120px;
+      margin: auto;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      
+      .slide-track {
+        animation: scroll 40s linear infinite;
+        display: flex;
+        gap: 16px; // Add spacing between items
+        width: calc(216px * 22); // For 22 items: 200px item + 16px gap
+        will-change: transform; // Optimize animation performance
+      }
+      
+      .logo-item {
+        height: 120px;
+        width: 200px;
+        flex: none;
+      }
+      
+      @media (min-width: $breakpoint-md) {
+        height: 140px;
+        
+        .slide-track {
+          width: calc(266px * 22); // 250px item + 16px gap
+        }
+        
+        .logo-item {
+          height: 140px;
+          width: 250px;
+        }
+      }
+    }
+    
+    .logo-item {
+      flex: 0 0 200px;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: $spacing-sm;
+      border-radius: 12px;
+      background-color: $white;
+      box-shadow: 0 8px 25px rgba($black, 0.08);
+      transition: all $transition-normal;
+      scroll-snap-align: start;
+      content-visibility: auto; // Performance optimization
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba($black, 0.12);
+        border: 1px solid rgba($primary-color, 0.1);
+      }
+      
+      @media (min-width: $breakpoint-md) {
+        flex: 0 0 250px;
+        padding: $spacing-sm;
+      }
+      
+      .logo-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        transition: all $transition-normal;
+        position: relative;
+        overflow: hidden;
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: 4px;
+        }
+        
+        span {
+          color: $gray-medium;
+          font-weight: 500;
+          font-size: 0.9rem;
+          text-align: center;
+          padding: $spacing-sm;
+        }
+      }
+    }
+  }
+  
+  .case-studies {
+    background-color: $gray-light;
+
+    .case-studies-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-xl;
+    }
+    
+    .case-study-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      background-color: $white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      will-change: transform; // Optimize hover animations
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .case-study-image {
+        position: relative;
+        height: 300px;
+        
+        .image-placeholder {
+          width: 100%;
+          height: 100%;
+          background-color: $gray-light;
+        }
+        
+        .category-tag {
+          position: absolute;
+          top: $spacing-md;
+          left: $spacing-md;
+          background: $epic-gradient;
+          color: $white;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: 4px;
+          font-size: 0.9rem;
+          font-weight: 500;
+          box-shadow: 0 3px 10px rgba($epic-blue-dark, 0.2);
+        }
+      }
+      
+      .case-study-content {
+        padding: $spacing-lg;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        
+        h3 {
+          margin-bottom: $spacing-sm;
+          color: $gray-dark;
+        }
+        
+        p {
+          margin-bottom: $spacing-lg;
+          color: $gray-dark;
+        }
+        
+        .btn-outline {
+          background-color: transparent;
+          border: 2px solid $primary-color;
+          color: $primary-color;
+          
+          &:hover {
+            background: $epic-gradient;
+            color: $white;
+            border-color: transparent;
+          }
+        }
+      }
+    }
+  }
+  
+  .cta {
+    background: $epic-gradient;
+    color: $white;
+    text-align: center;
+    
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+      
+      h2 {
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        margin-bottom: $spacing-lg;
+      }
+      
+      .btn-primary {
+        background-color: $white;
+        color: $primary-color;
+        
+        &:hover {
+          background-color: $gray-dark;
+          color: $white;
+        }
+      }
+    }
+  }
+  
+  .mt-5 {
+    margin-top: $spacing-xl;
+  }
+}
+
+// CSS Animation for infinite scrolling
+@keyframes scroll {
+  0% { 
+    transform: translateX(0); 
+  }
+  100% { 
+    transform: translateX(calc(-100% + 1200px)); // Move to show all items before looping
+  }
+}

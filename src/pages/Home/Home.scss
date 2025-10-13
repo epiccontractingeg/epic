@@ -1,0 +1,561 @@
+@import '../../styles/variables.scss';
+
+.home-page {
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: $white;
+    overflow: hidden;
+    contain: layout style paint; // Performance optimization
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('../../assets/images/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%);
+      z-index: 0;
+    }
+    
+    &-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba($black, 0.6), rgba($black, 0.7));
+      z-index: 1;
+    }
+    
+    &-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 $spacing-md;
+    }
+    
+    &-text {
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-md;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 3.5rem;
+        }
+        
+        .highlight {
+          background: $epic-gradient;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+          display: inline-block;
+        }
+      }
+      
+      p {
+        font-size: 1.2rem;
+        margin-bottom: $spacing-lg;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 1.5rem;
+        }
+      }
+    }
+    
+    &-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-md;
+      justify-content: center;
+      
+      @media (min-width: $breakpoint-sm) {
+        flex-direction: row;
+      }
+      
+      .btn {
+        min-width: 150px;
+      }
+    }
+  }
+  
+  .section {
+    padding: $spacing-xxl 0;
+    
+    &-header {
+      margin-bottom: $spacing-xl;
+      
+      h2 {
+        position: relative;
+        display: inline-block;
+        margin-bottom: $spacing-md;
+        
+        &:after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 3px;
+          background: $epic-gradient;
+        }
+        
+        .highlight {
+          background: $epic-gradient;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+          display: inline-block;
+        }
+      }
+      
+      p {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        color: $gray-dark;
+      }
+    }
+  }
+  
+  .principles {
+    background-color: $white;
+    
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    
+    .principle-card {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba($black, 0.1);
+        border-bottom: 3px solid $primary-color;
+      }
+      
+      .principle-image {
+        width: 80px;
+        height: 80px;
+        margin-bottom: $spacing-md;
+        
+        .image-placeholder {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: $epic-gradient;
+          color: $white;
+          font-size: 2rem;
+          font-weight: bold;
+          border-radius: 50%;
+        }
+      }
+      
+      h3 {
+        margin-bottom: $spacing-sm;
+        font-size: 1.1rem;
+        color: $gray-dark;
+      }
+      
+      p {
+        font-size: 0.9rem;
+        color: $gray-medium;
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  .about {
+    background-color: $white;
+    
+    &-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-xl;
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+    
+    &-image {
+      .image-placeholder {
+        width: 100%;
+        height: 400px;
+        background-image: url('../../assets/images/home-about.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+    }
+    
+    &-text {
+      h3 {
+        margin-bottom: $spacing-md;
+        color: $gray-dark;
+      }
+      
+      p {
+        margin-bottom: $spacing-md;
+        color: $gray-dark;
+      }
+    }
+  }
+  
+  .statistics {
+    background-color: $primary-color-light;
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .stat-card {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba($epic-blue-dark, 0.15);
+        border-bottom: 3px solid transparent;
+        background-image: linear-gradient(to bottom, $white 95%, $epic-gradient);
+      }
+      
+      h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: $epic-gradient;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+        display: inline-block;
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: $spacing-sm;
+        color: $gray-dark;
+      }
+      
+      .stat-description {
+        font-size: 0.85rem;
+        color: $gray-medium;
+        line-height: 1.4;
+      }
+    }
+  }
+  
+  .services-preview {
+    background-color: $gray-light;
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .service-card {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba($black, 0.1);
+      }
+      
+      .service-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba($primary-color, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto $spacing-md;
+        color: rgba($epic-blue-dark, 0.8);
+        font-size: 2rem;
+      }
+      
+      h3 {
+        margin-bottom: $spacing-sm;
+        font-size: 1.25rem;
+      }
+      
+      p {
+        color: $gray-dark;
+        margin-bottom: $spacing-md;
+        flex-grow: 1;
+      }
+      
+      .service-link {
+        background: $epic-gradient;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+        font-weight: 500;
+        display: inline-block;
+        position: relative;
+        
+        &:after {
+          content: '→';
+          margin-left: 5px;
+          transition: $transition-normal;
+          background: $epic-gradient;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+        }
+        
+        &:hover:after {
+          margin-left: 10px;
+        }
+      }
+    }
+  }
+  
+  .projects-preview {
+    background-color: $gray-light;
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .project-card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      will-change: transform; // Optimize hover animations
+      
+      .project-image {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        
+        .image-placeholder {
+          width: 100%;
+          height: 100%;
+          background-color: $gray-light;
+        }
+        
+        .project-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba($black, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: $transition-normal;
+        }
+        
+        &:hover .project-overlay {
+          opacity: 1;
+        }
+      }
+      
+      .project-info {
+        padding: $spacing-md;
+        background-color: $white;
+        
+        h3 {
+          margin-bottom: $spacing-xs;
+          font-size: 1.25rem;
+        }
+        
+        p {
+          color: $gray-dark;
+          margin: 0;
+        }
+      }
+    }
+  }
+  
+  .why-epic {
+    background-color: $white;
+    
+    .why-epic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .why-epic-card {
+      background-color: $gray-light;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba($black, 0.1);
+        border-bottom: 3px solid $primary-color;
+      }
+      
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: $gray-dark;
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        font-size: 0.9rem;
+        color: $gray-medium;
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+
+  
+  .cta {
+  background: $epic-gradient;
+  color: $white;
+  text-align: center;
+    
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+      
+      h2 {
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        margin-bottom: $spacing-lg;
+      }
+      
+      .btn-primary {
+        background-color: $white;
+        color: $primary-color;
+        
+        &:hover {
+          background-color: $gray-dark;
+          color: $white;
+        }
+      }
+    }
+  }
+  
+  .mt-5 {
+    margin-top: $spacing-xl;
+  }
+}
+
+// Specific gradient buttons for "View All" links
+.services-preview .btn-primary,
+.projects-preview .btn-primary {
+  background: $epic-gradient;
+  color: $white;
+  
+  &:hover {
+    background: linear-gradient(135deg, #1a365d, #2d3748);
+    color: $white;
+  }
+}

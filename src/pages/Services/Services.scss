@@ -1,0 +1,252 @@
+@import '../../styles/variables.scss';
+
+.services-page {
+  .page-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: $white;
+    margin-top: 70px; // Account for fixed navbar
+    contain: layout style paint; // Performance optimization
+    
+    // Placeholder background until image is added
+    background-color: $black;
+    
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, $black, rgba($epic-blue-dark, 0.3));
+    }
+    
+    &-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 $spacing-md;
+      
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-sm;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 3rem;
+        }
+        
+        .highlight {
+          color: $primary-color;
+        }
+      }
+      
+      p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+  
+  .services-overview {
+    background-color: $primary-color-light;
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-xl) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .service-card {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: $transition-normal;
+      border: 1px solid $gray-light;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba($black, 0.1);
+        border-color: $primary-color;
+      }
+      
+      .service-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: $spacing-md;
+        
+        .service-icon {
+          width: 60px;
+          height: 60px;
+          background: $epic-gradient;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: $spacing-md;
+          color: $white;
+          font-size: 1.5rem;
+          flex-shrink: 0;
+        }
+        
+        h3 {
+          margin: 0;
+          font-size: 1.25rem;
+        }
+      }
+      
+      p {
+        margin-bottom: $spacing-md;
+        color: $gray-dark;
+      }
+      
+      .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 $spacing-lg 0;
+        flex-grow: 1;
+        
+        li {
+          margin-bottom: $spacing-sm;
+          display: flex;
+          align-items: flex-start;
+          
+          i {
+            background: $epic-gradient;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            margin-right: $spacing-sm;
+            margin-top: 5px;
+          }
+        }
+      }
+      
+      .service-footer {
+        margin-top: auto;
+        
+        .btn-outline {
+          background-color: transparent;
+          border: 2px solid $primary-color;
+          color: $primary-color;
+          
+          &:hover {
+            background: $epic-gradient;
+            color: $white;
+            border-color: transparent;
+          }
+        }
+      }
+    }
+  }
+  
+  .process {
+    background-color: $gray-light;
+    
+    .process-steps {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .process-step {
+      display: flex;
+      margin-bottom: $spacing-xl;
+      position: relative;
+      will-change: transform; // Optimize animation performance
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      &:not(:last-child):after {
+        content: '';
+        position: absolute;
+        top: 70px;
+        left: 35px;
+        width: 2px;
+        height: calc(100% + #{$spacing-xl});
+        background-color: rgba($primary-color, 0.3);
+        z-index: 1;
+      }
+      
+      .step-number {
+        width: 70px;
+        height: 70px;
+        background: $epic-gradient;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-right: $spacing-lg;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+      }
+      
+      .step-content {
+        padding-top: $spacing-xs;
+        
+        h3 {
+          margin-bottom: $spacing-sm;
+          color: $gray-dark;
+        }
+        
+        p {
+          color: $gray-dark;
+          margin: 0;
+        }
+      }
+    }
+  }
+  
+  .cta {
+    background: $epic-gradient;
+    color: $white;
+    text-align: center;
+    
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+      
+      h2 {
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        margin-bottom: $spacing-lg;
+      }
+      
+      .btn-primary {
+        background-color: $white;
+        color: $primary-color;
+        
+        &:hover {
+          background-color: $gray-dark;
+          color: $white;
+        }
+      }
+    }
+  }
+}

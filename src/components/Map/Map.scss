@@ -1,0 +1,32 @@
+@import '../../styles/variables.scss';
+
+.map-container {
+  height: 100%;
+  min-height: 400px;
+  border-radius: 0 0 8px 8px; // Only bottom corners rounded due to header overlay
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba($black, 0.1);
+
+  .map-leaflet {
+    height: 100%;
+    width: 100%;
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba($black, 0.2);
+    }
+
+    .leaflet-popup-tip {
+      background-color: $white;
+    }
+
+    .leaflet-popup-content {
+      margin: $spacing-sm;
+
+      strong {
+        color: $primary-color;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}

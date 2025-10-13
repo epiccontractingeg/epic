@@ -1,0 +1,147 @@
+@import 'variables';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: $font-family-primary;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $gray-dark;
+  background-color: $white;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: $primary-color;
+  transition: $transition-normal;
+  
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+button {
+  cursor: pointer;
+  font-family: $font-family-primary;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: $epic-blue-light;
+  box-shadow: 0 0 0 2px rgba($epic-blue-light, 0.2);
+  background-image: linear-gradient(to bottom, $white, rgba($epic-blue-light, 0.05));
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-secondary;
+  font-weight: 600;
+  margin-bottom: $spacing-md;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  
+  @media (min-width: $breakpoint-md) {
+    font-size: 3rem;
+  }
+}
+
+h2 {
+  font-size: 2rem;
+  
+  @media (min-width: $breakpoint-md) {
+    font-size: 2.5rem;
+  }
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+h4 {
+  font-size: 1.5rem;
+}
+
+h5 {
+  font-size: 1.25rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin-bottom: $spacing-md;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+}
+
+.section {
+  padding: $spacing-xxl 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: 4px;
+  font-weight: 500;
+  text-align: center;
+  transition: $transition-normal;
+  border: none;
+  
+  &-primary {
+    background-color: $primary-color;
+    color: $white;
+    
+    &:hover {
+      background-color: $primary-dark;
+      color: $white;
+    }
+  }
+  
+  &-outline {
+    background-color: transparent;
+    border: 2px solid $primary-color;
+    color: $primary-color;
+    
+    &:hover {
+      background-color: $primary-color;
+      color: $white;
+    }
+  }
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-1 {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-2 {
+  margin-bottom: $spacing-md;
+}
+
+.mb-3 {
+  margin-bottom: $spacing-lg;
+}
+
+.mb-4 {
+  margin-bottom: $spacing-xl;
+}
+
+.mb-5 {
+  margin-bottom: $spacing-xxl;
+}

@@ -1,0 +1,576 @@
+@import '../../styles/variables.scss';
+
+.projects-page {
+  .section-padding {
+    padding: $spacing-xxl 0;
+  }
+  
+  .project-stats {
+    background-color: $primary-color-light;
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      margin-bottom: $spacing-xl;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .stat-item {
+        background-color: $white;
+        border-radius: 8px;
+        padding: $spacing-lg;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba($black, 0.05);
+        transition: $transition-normal;
+        will-change: transform; // Optimize hover animations
+        
+        &:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 10px 25px rgba($black, 0.1);
+          border-bottom: 3px solid $primary-color;
+        }
+        
+        .stat-number {
+          font-size: 2.5rem;
+          font-weight: 700;
+          background: $epic-gradient;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+          display: inline-block;
+          margin-bottom: $spacing-sm;
+        }
+        
+        .stat-label {
+          font-size: 1rem;
+          font-weight: 600;
+          color: $gray-dark;
+        }
+      }
+    }
+    
+    .project-distribution {
+      background-color: $white;
+      border-radius: 12px;
+      padding: $spacing-xl;
+      box-shadow: 0 8px 25px rgba($black, 0.08);
+      max-width: 800px;
+      margin: 0 auto;
+      
+      h3 {
+        text-align: center;
+        margin-bottom: $spacing-xl;
+        color: $gray-dark;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      
+      .distribution-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-lg;
+        
+        @media (min-width: $breakpoint-sm) {
+          grid-template-columns: 1fr;
+        }
+        
+        .distribution-item {
+          .distribution-bar {
+            height: 40px;
+            border-radius: 6px;
+            margin-bottom: $spacing-sm;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba($primary-color, 0.1) 0%, rgba($primary-color, 0.1) 100%);
+            
+            &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              height: 100%;
+              width: var(--percentage, 0%);
+              background: linear-gradient(135deg, $epic-blue-light, $epic-blue-dark);
+              transition: width 0.8s ease;
+              border-radius: 6px;
+            }
+          }
+          
+          .distribution-label {
+            font-size: 1rem;
+            color: $gray-dark;
+            font-weight: 500;
+            text-align: center;
+          }
+        }
+        
+        // EPIC brand color variations for each distribution item
+        .distribution-item:nth-child(1) .distribution-bar:before {
+          background: linear-gradient(135deg, lighten($epic-blue-light, 5%), lighten($epic-blue-dark, 10%));
+        }
+        
+        .distribution-item:nth-child(2) .distribution-bar:before {
+          background: linear-gradient(135deg, lighten($epic-blue-light, 15%), lighten($epic-blue-dark, 20%));
+        }
+        
+        .distribution-item:nth-child(3) .distribution-bar:before {
+          background: linear-gradient(135deg, lighten($epic-blue-light, 10%), lighten($epic-blue-dark, 15%));
+        }
+      }
+    }
+  }
+  
+  .page-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: $white;
+    margin-top: 70px; // Account for fixed navbar
+    contain: layout style paint; // Performance optimization
+    
+    // Placeholder background until image is added
+    background-color: $black;
+    
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, $black, rgba($epic-blue-dark, 0.3));
+    }
+    
+    &-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 $spacing-md;
+      
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-sm;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 3rem;
+        }
+        
+        .highlight {
+          color: $primary-color;
+        }
+      }
+      
+      p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+  
+  .projects-gallery {
+    background-color: $white;
+    .section-header {
+      margin-bottom: $spacing-xl;
+    }
+    
+    .filter-categories {
+      margin-bottom: $spacing-lg;
+      
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: $spacing-sm;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          button {
+            background: none;
+            border: none;
+            padding: $spacing-xs $spacing-sm;
+            font-size: 1rem;
+            font-weight: 500;
+            color: $gray-dark;
+            cursor: pointer;
+            transition: $transition-normal;
+            border-radius: 4px;
+            
+            &:hover {
+              color: $primary-color;
+            }
+            
+            &.active {
+              background: $epic-gradient;
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .project-card {
+      background-color: $white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        box-shadow: 0 15px 30px rgba($epic-blue-dark, 0.2);
+        transform: translateY(-5px);
+        
+        .project-overlay {
+          opacity: 1;
+        }
+      }
+      
+      .project-image {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        
+        .image-placeholder {
+          width: 100%;
+          height: 100%;
+          background-color: $gray-light;
+        }
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: $transition-normal;
+        }
+        
+        .project-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(rgba($epic-blue-dark, 0.8), rgba($epic-blue-light, 0.8));
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: $transition-normal;
+          
+          .btn-view {
+            background-color: $white;
+            color: $primary-color;
+            border: none;
+            padding: $spacing-xs $spacing-md;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: $transition-normal;
+            
+            &:hover {
+              background-color: $gray-dark;
+              color: $white;
+            }
+          }
+        }
+        
+        .category-tag {
+          position: absolute;
+          top: $spacing-sm;
+          left: $spacing-sm;
+          background: $epic-gradient;
+          color: $white;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: 4px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          z-index: 2;
+        }
+      }
+      
+      .project-info {
+        padding: $spacing-md;
+        
+        h3 {
+          margin-bottom: $spacing-xs;
+          font-size: 1.2rem;
+          color: $gray-dark;
+        }
+        
+        p {
+          margin-bottom: $spacing-sm;
+          color: $gray;
+          font-size: 0.95rem;
+          line-height: 1.5;
+        }
+        
+        .project-meta {
+          display: flex;
+          justify-content: space-between;
+          font-size: 0.85rem;
+          color: $gray;
+          
+          .location {
+            display: flex;
+            align-items: center;
+            
+            &:before {
+              content: '📍';
+              margin-right: 5px;
+            }
+          }
+          
+          .year {
+            display: flex;
+            align-items: center;
+            
+            &:before {
+              content: '🗓️';
+              margin-right: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .project-process {
+    background-color: $white;
+    
+    .section-header {
+      margin-bottom: $spacing-xl;
+    }
+    
+    .process-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    
+    .process-step {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-md;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba($black, 0.05);
+      transition: $transition-normal;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba($black, 0.1);
+      }
+      
+      .step-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: $epic-gradient;
+        color: $white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        border-radius: 50%;
+        margin: 0 auto $spacing-sm;
+      }
+      
+      h3 {
+        margin-bottom: $spacing-xs;
+        font-size: 1.2rem;
+        color: $gray-dark;
+      }
+      
+      p {
+        font-size: 0.9rem;
+        color: $gray-medium;
+        margin: 0;
+      }
+    }
+  }
+  
+  .cta {
+    background: $epic-gradient;
+    color: $white;
+    text-align: center;
+    
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+      
+      h2 {
+        margin-bottom: $spacing-sm;
+      }
+      
+      p {
+        font-size: 1rem;
+        margin-bottom: $spacing-lg;
+      }
+      
+      .btn-primary {
+        font-size: 1rem;
+        background-color: $white;
+        color: $primary-color;
+
+        &:hover {
+          background-color: $gray-dark;
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+// Project Detail Page Styles
+.project-detail-page {
+  padding: $spacing-xxl 0;
+  min-height: 100vh;
+  margin-top: 70px; // Add top margin to push below navbar
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+    
+    @media (min-width: $breakpoint-md) {
+      padding: 0 $spacing-xl;
+    }
+  }
+  
+  .back-button {
+    background: none;
+    border: 2px solid $primary-color;
+    color: $primary-color;
+    padding: $spacing-xs $spacing-md;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: $transition-normal;
+    margin-top: 60px; // Push below navbar
+    margin-bottom: $spacing-xl;
+    
+    &:hover {
+      background: $primary-color;
+      color: $white;
+    }
+  }
+  
+  .project-header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    
+    h1 {
+      font-size: 2.5rem;
+      color: $gray-dark;
+      margin-bottom: $spacing-sm;
+      
+      @media (min-width: $breakpoint-md) {
+        font-size: 3rem;
+      }
+    }
+    
+    .category-tag {
+      background: $epic-gradient;
+      color: $white;
+      padding: $spacing-xs $spacing-md;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+  }
+  
+  .project-gallery {
+    .images-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .gallery-image {
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba($black, 0.1);
+        transition: $transition-normal;
+        height: 300px;
+        
+        &:hover {
+          transform: scale(1.02);
+          box-shadow: 0 10px 25px rgba($black, 0.15);
+        }
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: $transition-normal;
+          
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+    
+    .no-images {
+      text-align: center;
+      padding: $spacing-xl;
+      background-color: $gray-light;
+      border-radius: 8px;
+      
+      p {
+        font-size: 1.2rem;
+        color: $gray;
+        margin: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,294 @@
+@import '../../styles/variables.scss';
+@import '../../components/Map/Map.scss';
+
+.contact-page {
+  .page-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: $white;
+    margin-top: 70px; // Account for fixed navbar
+    contain: layout style paint; // Performance optimization
+    
+    // Placeholder background until image is added
+    background-color: $black;
+    
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, $black, rgba($epic-blue-dark, 0.3));
+    }
+    
+    &-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 $spacing-md;
+      
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-sm;
+        
+        @media (min-width: $breakpoint-md) {
+          font-size: 3rem;
+        }
+        
+        .highlight {
+          color: $primary-color;
+        }
+      }
+      
+      p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+  
+  .section-padding {
+    padding-top: $spacing-xxl;
+  }
+
+  .contact-info {
+    .section-header {
+      margin-bottom: $spacing-xl;
+    }
+    
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+      
+      @media (min-width: $breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .info-card {
+      background-color: $white;
+      border-radius: 8px;
+      padding: $spacing-lg;
+      text-align: center;
+      box-shadow: 
+        0 10px 15px -3px rgba($black, 0.1),
+        0 4px 6px -2px rgba($black, 0.05),
+        0 -2px 4px -1px rgba($black, 0.05);
+      transition: $transition-normal;
+      will-change: transform; // Optimize hover animations
+      
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba($black, 0.1);
+        
+        .icon {
+          background: $epic-gradient;
+          color: $white;
+        }
+      }
+      
+      .icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: rgba($primary-color, 0.1);
+        color: $primary-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto $spacing-md;
+        transition: $transition-normal;
+      }
+      
+      h3 {
+        margin-bottom: $spacing-sm;
+        color: $gray-dark;
+      }
+      
+      p {
+        color: $gray-medium;
+        margin: 0;
+        line-height: 1.6;
+      }
+    }
+  }
+  
+  .contact-form-section {
+    margin-top: $spacing-xxl;
+    background-color: $gray-light;
+    
+    .contact-grid {
+      padding: $spacing-xxl 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-xl;
+      
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .form-container {
+      h3 {
+        margin-bottom: $spacing-xs;
+        color: $gray-dark;
+      }
+      
+      p {
+        margin-bottom: $spacing-md;
+        color: $gray-medium;
+      }
+      
+      .form-message {
+        padding: $spacing-sm;
+        border-radius: 4px;
+        margin-bottom: $spacing-md;
+        
+        &.success {
+          background-color: rgba(#4CAF50, 0.1);
+          color: #4CAF50;
+          border: 1px solid rgba(#4CAF50, 0.3);
+        }
+        
+        &.error {
+          background-color: rgba(#F44336, 0.1);
+          color: #F44336;
+          border: 1px solid rgba(#F44336, 0.3);
+        }
+      }
+      
+      form {
+        .form-row {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: $spacing-md;
+          
+          @media (min-width: $breakpoint-sm) {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+        
+        .form-group {
+          margin-bottom: $spacing-md;
+          
+          label {
+            display: block;
+            margin-bottom: $spacing-xs;
+            font-weight: 500;
+            color: $gray-dark;
+          }
+          
+          input, select, textarea {
+            width: 100%;
+            padding: $spacing-sm;
+            border: 1px solid $gray-light;
+            border-radius: 4px;
+            background-color: $white;
+            font-family: $font-family-primary;
+            font-size: 1rem;
+            transition: $transition-normal;
+            
+            &:focus {
+              outline: none;
+              border-color: $primary-color;
+              box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+            }
+          }
+          
+          textarea {
+            resize: vertical;
+          }
+        }
+        
+        .btn-primary {
+          background: $epic-gradient;
+          color: $white;
+          border: none;
+          padding: $spacing-sm $spacing-lg;
+          border-radius: 4px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: $transition-normal;
+          
+          &:hover {
+            background: linear-gradient(135deg, #1a365d, #2d3748);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba($epic-blue-dark, 0.3);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Map container styles
+.map-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba($black, 0.1);
+  
+  .map-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000; // Increased from 10 to ensure it's above map controls
+    display: flex;
+    justify-content: flex-end; // Align button to the right
+    align-items: center;
+    padding: $spacing-sm;
+    background: transparent; // Made transparent as requested
+    border-radius: 8px 8px 0 0;
+    
+    h3 {
+      margin: 0;
+      color: $gray-dark;
+      font-size: 1.2rem;
+    }
+    
+    .center-map-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      background: $epic-gradient; // Changed to gradient background
+      border: 1px solid $primary-color;
+      color: $white; // Always white text
+      border-radius: 4px;
+      cursor: pointer;
+      transition: $transition-normal;
+      font-family: $font-family-primary;
+      box-shadow: 0 2px 4px rgba($primary-color, 0.2); // Always show shadow
+      
+      i {
+        font-size: 0.8rem;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, darken($epic-blue-light, 10%), darken($epic-blue-dark, 10%)); // Darken gradient on hover
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba($primary-color, 0.3);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}

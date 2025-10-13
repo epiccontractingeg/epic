@@ -1,0 +1,56 @@
+// Color variables
+$primary-color: #00b4ea; // EPIC brand color (epic-blue-light)
+$primary-color-light: rgba(0, 180, 234, 0.1);
+$primary-light: lighten($primary-color, 15%);
+$primary-dark: darken($primary-color, 15%);
+
+// Brand colors
+$epic-blue-dark: #2666b1; // أزرق غامق
+$epic-blue-light: #00b4ea; // أزرق فاتح
+$epic-gradient: linear-gradient(135deg, $epic-blue-light, $epic-blue-dark);
+
+$white: #ffffff;
+$black: #000000;
+$gray-light: #f5f5f5;
+$gray: #cccccc;
+$gray-medium: #888888;
+$gray-dark: #333333;
+
+// Typography
+$font-family-primary: 'Space Grotesk', sans-serif;
+$font-family-secondary: 'Space Grotesk', sans-serif;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-xxl: 3rem;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgba($black, 0.05);
+$shadow-md: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -1px rgba($black, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba($black, 0.1), 0 4px 6px -2px rgba($black, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba($black, 0.1), 0 10px 10px -5px rgba($black, 0.04);
+$shadow-inner: inset 0 2px 4px 0 rgba($black, 0.06);
+
+// Z-index levels
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
