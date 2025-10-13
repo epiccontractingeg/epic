@@ -21,13 +21,12 @@ function App() {
         <ScrollToTop />
         <Navbar />
         <Routes>
-          <Route path="/" element={<Home />} />
           <Route path="/epic" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/clients" element={<Clients />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:category/:projectId" element={<ProjectDetail />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/epic/services" element={<Services />} />
+          <Route path="/epic/clients" element={<Clients />} />
+          <Route path="/epic/projects" element={<Projects />} />
+          <Route path="/epic/projects/:category/:projectId" element={<ProjectDetail />} />
+          <Route path="/epic/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/epic" replace />} />
         </Routes>
         <ScrollToTopButton />

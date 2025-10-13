@@ -37,7 +37,7 @@ const ProjectDetail: React.FC = () => {
       <div className="project-detail-page">
         <div className="container">
           <h1>Project not found</h1>
-          <button onClick={() => navigate('/projects')} className="btn btn-primary">
+          <button onClick={() => navigate('/epic/projects')} className="btn btn-primary">
             Back to Projects
           </button>
         </div>
@@ -81,7 +81,7 @@ const ProjectDetail: React.FC = () => {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
                 >
-                  <img src={image} alt={`${project.title} - Image ${index + 1}`} />
+                  <img src={image} alt={`${project.title} - ${index + 1}`} />
                 </motion.div>
               ))}
             </div>
