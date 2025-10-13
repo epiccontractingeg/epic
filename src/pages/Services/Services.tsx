@@ -246,7 +246,7 @@ const Services: React.FC = () => {
               >
                 <div className="service-header">
                   <div className="service-icon">
-                    <i className={`fas fa-${service.icon}`}></i>
+                    {index+1}
                   </div>
                   <h3>{service.title}</h3>
                 </div>

@@ -161,7 +161,7 @@ const Contact: React.FC = () => {
                 <i className="fas fa-clock"></i>
               </div>
               <h3>Working Hours</h3>
-              <p>Sun - Thu: 9am - 5pm<br />Friday & Saturday: Closed</p>
+              <p>Sun - Thu: 9am - 5pm</p>
             </div>
           </motion.div>
         </div>

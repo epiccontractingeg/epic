@@ -258,7 +258,7 @@ const fAndBClients = [
             animate="visible"
             variants={containerVariants}
           >
-            <motion.h2 variants={itemVariants}><span className="highlight">Commercial Clients</span></motion.h2>
+            <motion.h2 variants={itemVariants}><span className="highlight">Corporate Clients</span></motion.h2>
             <motion.p variants={itemVariants}>
               Leading corporates trust us for their premium glass and aluminum solutions
             </motion.p>
