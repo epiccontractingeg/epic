@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 // Components
 import Navbar from './components/Navbar/Navbar';
@@ -20,7 +20,7 @@ import './styles/global.scss';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/epic">
       <div className="App">
         <ScrollToTop />
         <Navbar />
@@ -31,6 +31,7 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:category/:projectId" element={<ProjectDetail />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <ScrollToTopButton />
         <Footer />
