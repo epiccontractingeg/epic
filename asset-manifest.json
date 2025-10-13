@@ -1,17 +1,45 @@
 {
   "files": {
     "main.css": "/epic/static/css/main.3bafab18.css",
-    "main.js": "/epic/static/js/main.553bca70.js",
-    "static/js/453.1133df09.chunk.js": "/epic/static/js/453.1133df09.chunk.js",
+    "main.js": "/epic/static/js/main.037059b4.js",
+    "static/js/453.a2805214.chunk.js": "/epic/static/js/453.a2805214.chunk.js",
     "static/media/home-about.jpg": "/epic/static/media/home-about.36c9df5b2a195bd18320.jpg",
+    "static/media/5.webp": "/epic/static/media/5.f8cebb2de529f252c331.webp",
     "static/media/hero-bg.jpg": "/epic/static/media/hero-bg.8005bb8716919e137236.jpg",
+    "static/media/1.webp": "/epic/static/media/1.d5f30220670ff2f7361f.webp",
+    "static/media/7.webp": "/epic/static/media/7.bd3c5c3f7dd37b05ba37.webp",
+    "static/media/18.webp": "/epic/static/media/18.de3ea43badc085698a85.webp",
+    "static/media/2.webp": "/epic/static/media/2.103f20c22a4bdc9ad602.webp",
+    "static/media/20.webp": "/epic/static/media/20.ee40d31a0e6789d7937c.webp",
+    "static/media/6.webp": "/epic/static/media/6.8ca8eb3965147afbcceb.webp",
+    "static/media/13.webp": "/epic/static/media/13.9889287097f4a24b897b.webp",
+    "static/media/16.webp": "/epic/static/media/16.22b42c8cbc0d3f703938.webp",
+    "static/media/14.webp": "/epic/static/media/14.b441588dbceb535c99cf.webp",
+    "static/media/19.webp": "/epic/static/media/19.3493247c7fa399d1cd34.webp",
+    "static/media/22.webp": "/epic/static/media/22.44d00d8809eb1b13bd51.webp",
+    "static/media/23.webp": "/epic/static/media/23.d02f67de919f6b81d450.webp",
+    "static/media/4.webp": "/epic/static/media/4.b30037f2a81616dbfe24.webp",
+    "static/media/17.webp": "/epic/static/media/17.a2ed154ab648ae7d4bbd.webp",
+    "static/media/3.webp": "/epic/static/media/3.4b0c3de84e8abad92e71.webp",
+    "static/media/15.webp": "/epic/static/media/15.3b6d8da4c3cc1a73f661.webp",
+    "static/media/11.webp": "/epic/static/media/11.13810260ece6e43146de.webp",
+    "static/media/29.webp": "/epic/static/media/29.7ff744dd36d5c75ee553.webp",
+    "static/media/27.webp": "/epic/static/media/27.f671a16a197130012c99.webp",
+    "static/media/9.webp": "/epic/static/media/9.aa21fb16fffe96326e85.webp",
+    "static/media/8.webp": "/epic/static/media/8.8ac819411c7ce47d772c.webp",
+    "static/media/21.webp": "/epic/static/media/21.a4da38b2b374bb775ff1.webp",
+    "static/media/12.webp": "/epic/static/media/12.d731ed97dc90b4bea69b.webp",
+    "static/media/30.webp": "/epic/static/media/30.81043caade39a1b3fa52.webp",
+    "static/media/10.webp": "/epic/static/media/10.c45a1dcf917d114faa2d.webp",
+    "static/media/28.webp": "/epic/static/media/28.77776bcb87981ff38f6d.webp",
+    "static/media/24.webp": "/epic/static/media/24.90e1629c02a859d0d962.webp",
     "index.html": "/epic/index.html",
     "main.3bafab18.css.map": "/epic/static/css/main.3bafab18.css.map",
-    "main.553bca70.js.map": "/epic/static/js/main.553bca70.js.map",
-    "453.1133df09.chunk.js.map": "/epic/static/js/453.1133df09.chunk.js.map"
+    "main.037059b4.js.map": "/epic/static/js/main.037059b4.js.map",
+    "453.a2805214.chunk.js.map": "/epic/static/js/453.a2805214.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.3bafab18.css",
-    "static/js/main.553bca70.js"
+    "static/js/main.037059b4.js"
   ]
 }
