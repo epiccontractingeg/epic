@@ -51,8 +51,8 @@ const Home: React.FC = () => {
               CHOOSING EPIC MEANS CHOOSING CERTAINTY. WE ELIMINATE THE RISKS CONTRACTORS FACE IN QUALITY, TIME, AND COST.
             </motion.p>
             <motion.div className="hero-buttons" variants={itemVariants}>
-              <a href="/services" className="btn btn-primary">Our Services</a>
-              <a href="/contact" className="btn btn-outline">Contact Us</a>
+              <a href="/services" className="btn btn-primary" aria-label="Our Services">Our Services</a>
+              <a href="/contact" className="btn btn-outline" aria-label="Contact Us">Contact Us</a>
             </motion.div>
           </motion.div>
         </div>
@@ -141,7 +141,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Facades</h3>
               <p>Frameless, Jumbo and Spider systems.</p>
-              <a href="/services" className="service-link">Learn More</a>
+              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 2 */}
@@ -151,7 +151,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Curtain Walls</h3>
               <p>High-quality curtain walls for any space.</p>
-              <a href="/services" className="service-link">Learn More</a>
+              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 3 */}
@@ -161,7 +161,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Aluminum Systems</h3>
               <p>Including sliding, hinged and folding doors, windows and slim partions.</p>
-              <a href="/services" className="service-link">Learn More</a>
+              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 4 */}
@@ -171,7 +171,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Handrails</h3>
               <p>Durable glass handrails that combine safety with modern design.</p>
-              <a href="/services" className="service-link">Learn More</a>
+              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             </motion.div>
@@ -183,7 +183,7 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            <a href="/services" className="btn btn-primary">View All Services</a>
+            <a href="/services" className="btn btn-primary" aria-label="View All Services">View All Services</a>
           </motion.div>
         </div>
       </section>
