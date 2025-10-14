@@ -55,7 +55,7 @@ const Projects: React.FC = () => {
         transformedProjects.push({
           id: `${category}-${title.replace(/\s+/g, '-').toLowerCase()}`,
           category: category.charAt(0).toUpperCase() + category.slice(1),
-          title,
+          title: title.charAt(0).toUpperCase() + title.slice(1),
           thumbnail: projectData.thumbnail,
           images: projectData.images || []
         });

@@ -104,22 +104,25 @@ const fAndBClients = [
   // Case studies data
   const caseStudies = [
     {
-      id: 1,
-      title: 'Modern Office Complex',
-      category: 'Food & Beverage',
-      description: 'A comprehensive glazing solution for a 10-story office building, featuring energy-efficient curtain walls and custom interior glass partitions.'
+      id: 'commercial-buffalo-burger---5th-settlement',
+      title: 'Buffalo Burger - 5th Settlement',
+      category: 'Commercial',
+      description: 'A comprehensive glazing solution for this popular restaurant chain, featuring custom storefront systems and interior glass partitions.',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/Buffalo burger - 5th settlement/thumb.webp'
     },
     {
-      id: 2,
-      title: 'Luxury Residential Development',
-      category: 'Retail Stores',
-      description: 'Custom glass railings, shower enclosures, and decorative glass elements for a high-end residential community.'
+      id: 'administrative-geidia-hq---el-mokattam',
+      title: 'Geidia HQ - El Mokattam',
+      category: 'Administrative',
+      description: 'Comprehensive glass facade and interior solutions for this corporate headquarters, featuring modern office spaces and premium architectural elements.',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/administrative/Geidia HQ - El mokattam/thumb.webp'
     },
     {
-      id: 3,
-      title: 'Retail Shopping Center',
-      category: 'Corporates',
-      description: 'Storefront systems and entrance doors for a major shopping center, combining functionality with aesthetic appeal.'
+      id: 'residential-villa-307---kattameya-dunes',
+      title: 'Villa 307 - Kattameya Dunes',
+      category: 'Residential',
+      description: 'Custom glass railings, shower enclosures, and decorative glass elements for this luxury villa project.',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/residential/Villa 307 - kattameya dunes/thumb.webp'
     },
   ];
 
@@ -329,13 +332,13 @@ const fAndBClients = [
                 transition={{ duration: 0.6 }}
               >
                 <div className="case-study-image">
-                  <div className="image-placeholder"></div>
+                  <img src={study.thumbnail} alt={study.title} />
                   <div className="category-tag">{study.category}</div>
                 </div>
                 <div className="case-study-content">
                   <h3>{study.title}</h3>
                   <p>{study.description}</p>
-                  <a href={`/projects/${study.id}`} className="btn btn-outline">View Case Study</a>
+                  <a href={`/epic/projects/${study.category.toLowerCase()}/${study.id}`} className="btn btn-outline">View Case Study</a>
                 </div>
               </motion.div>
             ))}
@@ -355,7 +358,7 @@ const fAndBClients = [
           >
             <h2>Join Our Growing List of Satisfied Clients</h2>
             <p>Contact us today to discuss how we can help with your glass and aluminum needs</p>
-            <a href="/contact" className="btn btn-primary">Get in Touch</a>
+            <a href="/epic/contact" className="btn btn-primary">Get in Touch</a>
           </motion.div>
         </div>
       </section>

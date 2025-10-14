@@ -33,6 +33,28 @@ const Home: React.FC = () => {
     }
   };
 
+  // Featured projects data
+  const featuredProjects = [
+    {
+      id: 'commercial-krespe-kreme---elsheikh-zayed',
+      title: 'Krespe Kreme - Elsheikh Zayed',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/krespe%20kreme%20-%20elsheikh%20zayed/thumb.webp',
+      category: 'Commercial'
+    },
+    {
+      id: 'commercial-second-cup',
+      title: 'Second Cup',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/second%20cup/thumb.webp',
+      category: 'Commercial'
+    },
+    {
+      id: 'commercial-vasko',
+      title: 'Vasko',
+      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/vasko/thumb.webp',
+      category: 'Commercial'
+    }
+  ];
+
   return (
     <div className="home-page">
       {/* Hero Section */}
@@ -51,8 +73,8 @@ const Home: React.FC = () => {
               CHOOSING EPIC MEANS CHOOSING CERTAINTY. WE ELIMINATE THE RISKS CONTRACTORS FACE IN QUALITY, TIME, AND COST.
             </motion.p>
             <motion.div className="hero-buttons" variants={itemVariants}>
-              <a href="/services" className="btn btn-primary" aria-label="Our Services">Our Services</a>
-              <a href="/contact" className="btn btn-outline" aria-label="Contact Us">Contact Us</a>
+              <a href="/epic/services" className="btn btn-primary" aria-label="Our Services">Our Services</a>
+              <a href="/epic/contact" className="btn btn-outline" aria-label="Contact Us">Contact Us</a>
             </motion.div>
           </motion.div>
         </div>
@@ -141,7 +163,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Facades</h3>
               <p>Frameless, Jumbo and Spider systems.</p>
-              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/epic/services/glass-facades" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 2 */}
@@ -151,7 +173,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Curtain Walls</h3>
               <p>High-quality curtain walls for any space.</p>
-              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/epic/services/curtain-walls" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 3 */}
@@ -161,7 +183,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Aluminum Systems</h3>
               <p>Including sliding, hinged and folding doors, windows and slim partions.</p>
-              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/epic/services/aluminum-systems" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 4 */}
@@ -171,7 +193,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Handrails</h3>
               <p>Durable glass handrails that combine safety with modern design.</p>
-              <a href="/services" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/epic/services/glass-handrails" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             </motion.div>
@@ -183,7 +205,7 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            <a href="/services" className="btn btn-primary" aria-label="View All Services">View All Services</a>
+            <a href="/epic/services" className="btn btn-primary" aria-label="View All Services">View All Services</a>
           </motion.div>
         </div>
       </section>
@@ -475,59 +497,25 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             variants={containerVariants}
           >
-            {/* Project 1 */}
-            <motion.div 
-              className="project-card"
-              variants={itemVariants}
-              whileHover={{ y: -10, transition: { duration: 0.3 } }}
-            >
-              <div className="project-image">
-                <div className="image-placeholder"></div>
-                <div className="project-overlay">
-                  <a href="/projects/1" className="btn btn-primary">View Project</a>
+            {featuredProjects.map((project, index) => (
+              <motion.div 
+                className="project-card"
+                key={project.id}
+                variants={itemVariants}
+                whileHover={{ y: -10, transition: { duration: 0.3 } }}
+              >
+                <div className="project-image">
+                  <img src={project.thumbnail} alt={project.title} />
+                  <div className="project-overlay">
+                    <a href={`/epic/projects/${project.category.toLowerCase()}/${project.id}`} className="btn btn-primary">View Project</a>
+                  </div>
                 </div>
-              </div>
-              <div className="project-info">
-                <h3>Modern Office Complex</h3>
-                <p>Commercial Glazing</p>
-              </div>
-            </motion.div>
-
-            {/* Project 2 */}
-            <motion.div 
-              className="project-card"
-              variants={itemVariants}
-              whileHover={{ y: -10, transition: { duration: 0.3 } }}
-            >
-              <div className="project-image">
-                <div className="image-placeholder"></div>
-                <div className="project-overlay">
-                  <a href="/projects/2" className="btn btn-primary">View Project</a>
+                <div className="project-info">
+                  <h3>{project.title}</h3>
+                  <p>{project.category}</p>
                 </div>
-              </div>
-              <div className="project-info">
-                <h3>Luxury Residence</h3>
-                <p>Residential Glass</p>
-              </div>
-            </motion.div>
-
-            {/* Project 3 */}
-            <motion.div 
-              className="project-card"
-              variants={itemVariants}
-              whileHover={{ y: -10, transition: { duration: 0.3 } }}
-            >
-              <div className="project-image">
-                <div className="image-placeholder"></div>
-                <div className="project-overlay">
-                  <a href="/projects/3" className="btn btn-primary">View Project</a>
-                </div>
-              </div>
-              <div className="project-info">
-                <h3>Retail Storefront</h3>
-                <p>Commercial Glazing</p>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
           </motion.div>
 
           <motion.div 
@@ -537,7 +525,7 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            <a href="/projects" className="btn btn-primary">View All Projects</a>
+            <a href="/epic/projects" className="btn btn-primary">View All Projects</a>
           </motion.div>
         </div>
       </section>
@@ -554,7 +542,7 @@ const Home: React.FC = () => {
           >
             <h2>Ready to Start Your Project?</h2>
             <p>Contact us today for a free consultation and quote</p>
-            <a href="/contact" className="btn btn-primary">Get in Touch</a>
+            <a href="/epic/contact" className="btn btn-primary">Get in Touch</a>
           </motion.div>
         </div>
       </section>
