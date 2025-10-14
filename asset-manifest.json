@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/epic/static/css/main.3bafab18.css",
-    "main.js": "/epic/static/js/main.3c099327.js",
+    "main.css": "/epic/static/css/main.28151272.css",
+    "main.js": "/epic/static/js/main.bf39c856.js",
     "static/js/453.a2805214.chunk.js": "/epic/static/js/453.a2805214.chunk.js",
     "static/media/home-about.jpg": "/epic/static/media/home-about.36c9df5b2a195bd18320.jpg",
     "static/media/5.webp": "/epic/static/media/5.f8cebb2de529f252c331.webp",
@@ -34,12 +34,12 @@
     "static/media/28.webp": "/epic/static/media/28.77776bcb87981ff38f6d.webp",
     "static/media/24.webp": "/epic/static/media/24.90e1629c02a859d0d962.webp",
     "index.html": "/epic/index.html",
-    "main.3bafab18.css.map": "/epic/static/css/main.3bafab18.css.map",
-    "main.3c099327.js.map": "/epic/static/js/main.3c099327.js.map",
+    "main.28151272.css.map": "/epic/static/css/main.28151272.css.map",
+    "main.bf39c856.js.map": "/epic/static/js/main.bf39c856.js.map",
     "453.a2805214.chunk.js.map": "/epic/static/js/453.a2805214.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3bafab18.css",
-    "static/js/main.3c099327.js"
+    "static/css/main.28151272.css",
+    "static/js/main.bf39c856.js"
   ]
 }
