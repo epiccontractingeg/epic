@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import './Clients.scss';
 
@@ -338,7 +339,7 @@ const fAndBClients = [
                 <div className="case-study-content">
                   <h3>{study.title}</h3>
                   <p>{study.description}</p>
-                  <a href={`/projects/${study.category.toLowerCase()}/${study.id}`} className="btn btn-outline">View Case Study</a>
+                  <Link to={`/projects/${study.category.toLowerCase()}/${study.id}`} className="btn btn-outline">View Case Study</Link>
                 </div>
               </motion.div>
             ))}
@@ -358,7 +359,7 @@ const fAndBClients = [
           >
             <h2>Join Our Growing List of Satisfied Clients</h2>
             <p>Contact us today to discuss how we can help with your glass and aluminum needs</p>
-            <a href="/contact" className="btn btn-primary">Get in Touch</a>
+            <Link to="/contact" className="btn btn-primary">Get in Touch</Link>
           </motion.div>
         </div>
       </section>

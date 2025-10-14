@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import './Services.scss';
 
@@ -260,7 +261,7 @@ const Services: React.FC = () => {
                   ))}
                 </ul>
                 <div className="service-footer">
-                  <a href="/contact" className="btn btn-outline">Request Quote</a>
+                  <Link to="/contact" className="btn btn-outline">Request Quote</Link>
                 </div>
               </motion.div>
             ))}
@@ -375,7 +376,7 @@ const Services: React.FC = () => {
           >
             <h2>Ready to Transform Your Space?</h2>
             <p>Contact us today to discuss your project and get a free quote</p>
-            <a href="/contact" className="btn btn-primary">Get in Touch</a>
+            <Link to="/contact" className="btn btn-primary">Get in Touch</Link>
           </motion.div>
         </div>
       </section>
