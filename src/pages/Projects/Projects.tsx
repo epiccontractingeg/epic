@@ -127,13 +127,13 @@ const Projects: React.FC = () => {
                 key={project.id}
                 variants={itemVariants}
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                onClick={() => navigate(`/epic/projects/${project.category.toLowerCase()}/${project.id}`)}
+                onClick={() => navigate(`/projects/${project.category.toLowerCase()}/${project.id}`)}
                 style={{ cursor: 'pointer' }}
               >
                 <div className="project-image">
                   <img src={project.thumbnail} alt={project.title} />
                   <div className="project-overlay">
-                    <button className="btn-view" onClick={(e) => { e.stopPropagation(); navigate(`/epic/projects/${project.category.toLowerCase()}/${project.id}`); }}>View Project</button>
+                    <button className="btn-view" onClick={(e) => { e.stopPropagation(); navigate(`/projects/${project.category.toLowerCase()}/${project.id}`); }}>View Project</button>
                   </div>
                   <span className="category-tag">{project.category}</span>
                 </div>

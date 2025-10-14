@@ -31,11 +31,11 @@ const Navbar: React.FC = () => {
 
   // Navigation links
   const navLinks = [
-    { path: '/epic', label: 'Home' },
-    { path: '/epic/services', label: 'Our Services' },
-    { path: '/epic/clients', label: 'Our Clients' },
-    { path: '/epic/projects', label: 'Projects' },
-    { path: '/epic/contact', label: 'Contact Us' },
+    { path: '/', label: 'Home' },
+    { path: '/services', label: 'Our Services' },
+    { path: '/clients', label: 'Our Clients' },
+    { path: '/projects', label: 'Projects' },
+    { path: '/contact', label: 'Contact Us' },
   ];
 
   // Animation variants
@@ -91,7 +91,7 @@ const Navbar: React.FC = () => {
       variants={navVariants}
     >
       <div className="navbar-container">
-        <Link to="/epic" className="navbar-logo">
+        <Link to="/" className="navbar-logo">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}

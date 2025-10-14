@@ -73,8 +73,8 @@ const Home: React.FC = () => {
               CHOOSING EPIC MEANS CHOOSING CERTAINTY. WE ELIMINATE THE RISKS CONTRACTORS FACE IN QUALITY, TIME, AND COST.
             </motion.p>
             <motion.div className="hero-buttons" variants={itemVariants}>
-              <a href="/epic/services" className="btn btn-primary" aria-label="Our Services">Our Services</a>
-              <a href="/epic/contact" className="btn btn-outline" aria-label="Contact Us">Contact Us</a>
+              <a href="/services" className="btn btn-primary" aria-label="Our Services">Our Services</a>
+              <a href="/contact" className="btn btn-outline" aria-label="Contact Us">Contact Us</a>
             </motion.div>
           </motion.div>
         </div>
@@ -163,7 +163,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Facades</h3>
               <p>Frameless, Jumbo and Spider systems.</p>
-              <a href="/epic/services/glass-facades" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/services/glass-facades" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 2 */}
@@ -173,7 +173,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Curtain Walls</h3>
               <p>High-quality curtain walls for any space.</p>
-              <a href="/epic/services/curtain-walls" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/services/curtain-walls" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 3 */}
@@ -183,7 +183,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Aluminum Systems</h3>
               <p>Including sliding, hinged and folding doors, windows and slim partions.</p>
-              <a href="/epic/services/aluminum-systems" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/services/aluminum-systems" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             {/* Service Card 4 */}
@@ -193,7 +193,7 @@ const Home: React.FC = () => {
               </div>
               <h3>Glass Handrails</h3>
               <p>Durable glass handrails that combine safety with modern design.</p>
-              <a href="/epic/services/glass-handrails" className="service-link" aria-label="Learn More">Learn More</a>
+              <a href="/services/glass-handrails" className="service-link" aria-label="Learn More">Learn More</a>
             </motion.div>
 
             </motion.div>
@@ -205,7 +205,7 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            <a href="/epic/services" className="btn btn-primary" aria-label="View All Services">View All Services</a>
+            <a href="/services" className="btn btn-primary" aria-label="View All Services">View All Services</a>
           </motion.div>
         </div>
       </section>
@@ -507,7 +507,7 @@ const Home: React.FC = () => {
                 <div className="project-image">
                   <img src={project.thumbnail} alt={project.title} />
                   <div className="project-overlay">
-                    <a href={`/epic/projects/${project.category.toLowerCase()}/${project.id}`} className="btn btn-primary">View Project</a>
+                    <a href={`/projects/${project.category.toLowerCase()}/${project.id}`} className="btn btn-primary">View Project</a>
                   </div>
                 </div>
                 <div className="project-info">
@@ -525,7 +525,7 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            <a href="/epic/projects" className="btn btn-primary">View All Projects</a>
+            <a href="/projects" className="btn btn-primary">View All Projects</a>
           </motion.div>
         </div>
       </section>
@@ -542,7 +542,7 @@ const Home: React.FC = () => {
           >
             <h2>Ready to Start Your Project?</h2>
             <p>Contact us today for a free consultation and quote</p>
-            <a href="/epic/contact" className="btn btn-primary">Get in Touch</a>
+            <a href="/contact" className="btn btn-primary">Get in Touch</a>
           </motion.div>
         </div>
       </section>

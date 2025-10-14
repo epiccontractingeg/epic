@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
@@ -21,13 +21,13 @@ function App() {
         <ScrollToTop />
         <Navbar />
         <Routes>
-          <Route path="/epic" element={<Home />} />
-          <Route path="/epic/services" element={<Services />} />
-          <Route path="/epic/clients" element={<Clients />} />
-          <Route path="/epic/projects" element={<Projects />} />
-          <Route path="/epic/projects/:category/:projectId" element={<ProjectDetail />} />
-          <Route path="/epic/contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/epic" replace />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:category/:projectId" element={<ProjectDetail />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <ScrollToTopButton />
         <Footer />

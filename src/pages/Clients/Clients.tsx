@@ -338,7 +338,7 @@ const fAndBClients = [
                 <div className="case-study-content">
                   <h3>{study.title}</h3>
                   <p>{study.description}</p>
-                  <a href={`/epic/projects/${study.category.toLowerCase()}/${study.id}`} className="btn btn-outline">View Case Study</a>
+                  <a href={`/projects/${study.category.toLowerCase()}/${study.id}`} className="btn btn-outline">View Case Study</a>
                 </div>
               </motion.div>
             ))}
@@ -358,7 +358,7 @@ const fAndBClients = [
           >
             <h2>Join Our Growing List of Satisfied Clients</h2>
             <p>Contact us today to discuss how we can help with your glass and aluminum needs</p>
-            <a href="/epic/contact" className="btn btn-primary">Get in Touch</a>
+            <a href="/contact" className="btn btn-primary">Get in Touch</a>
           </motion.div>
         </div>
       </section>

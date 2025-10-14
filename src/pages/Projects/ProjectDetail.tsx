@@ -37,7 +37,7 @@ const ProjectDetail: React.FC = () => {
       <div className="project-detail-page">
         <div className="container">
           <h1>Project not found</h1>
-          <button onClick={() => navigate('/epic/projects')} className="btn btn-primary">
+          <button onClick={() => navigate('/projects')} className="btn btn-primary">
             Back to Projects
           </button>
         </div>
