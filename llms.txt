@@ -21,26 +21,26 @@
 
 ## Services
 
-- [Glass Facades – واجهات الزجاج](https://epic-egypt.com/services/glass-facades): frameless, Jumbo and Spider glass facades and shopfronts
-- [Curtain Walls – كرتن وول](https://epic-egypt.com/services/curtain-walls): stick, semi-unitized and unitized curtain wall systems
-- [Aluminum Systems – أنظمة الألومنيوم](https://epic-egypt.com/services/aluminum-systems): sliding, hinged and folding doors and windows, slim partitions
-- [Glass Handrails – درابزين الزجاج](https://epic-egypt.com/services/glass-handrails): frameless and laminated glass balustrades for stairs and balconies
-- [Shower Cabinets – كبائن الشاور](https://epic-egypt.com/services/shower-cabinets): frameless, sliding, hinged and walk-in glass shower enclosures
-- [Partitions – القواطيع](https://epic-egypt.com/services/partitions): glass and aluminum office partitions and room dividers
-- [Photocell Doors – أبواب الفوتوسيل](https://epic-egypt.com/services/photocell-doors): automatic sliding glass doors
-- [Mirror Works – أعمال المرايات](https://epic-egypt.com/services/mirror-works): decorative, bathroom and backlit mirrors
-- [Pergolas – البرجولات](https://epic-egypt.com/services/pergolas): aluminum and glass pergolas
-- [Windows & Doors – الأبواب والشبابيك](https://epic-egypt.com/services/windows-doors): aluminum casement, sliding, French and bi-fold windows and doors
-- [Louvers – اللوفرات وكاسرات الشمس](https://epic-egypt.com/services/louvers): fixed, adjustable and motorized aluminum louvers / sun breakers
-- [Rolling Shutters – شيش حصيرة](https://epic-egypt.com/services/rolling-shutters): manual and motorized aluminum rolling shutters
+- [Glass Facades – واجهات الزجاج](https://epic-egypt.com/services/glass-facades/): frameless, Jumbo and Spider glass facades and shopfronts
+- [Curtain Walls – كرتن وول](https://epic-egypt.com/services/curtain-walls/): stick, semi-unitized and unitized curtain wall systems
+- [Aluminum Systems – أنظمة الألومنيوم](https://epic-egypt.com/services/aluminum-systems/): sliding, hinged and folding doors and windows, slim partitions
+- [Glass Handrails – درابزين الزجاج](https://epic-egypt.com/services/glass-handrails/): frameless and laminated glass balustrades for stairs and balconies
+- [Shower Cabinets – كبائن الشاور](https://epic-egypt.com/services/shower-cabinets/): frameless, sliding, hinged and walk-in glass shower enclosures
+- [Partitions – القواطيع](https://epic-egypt.com/services/partitions/): glass and aluminum office partitions and room dividers
+- [Photocell Doors – أبواب الفوتوسيل](https://epic-egypt.com/services/photocell-doors/): automatic sliding glass doors
+- [Mirror Works – أعمال المرايات](https://epic-egypt.com/services/mirror-works/): decorative, bathroom and backlit mirrors
+- [Pergolas – البرجولات](https://epic-egypt.com/services/pergolas/): aluminum and glass pergolas
+- [Windows & Doors – الأبواب والشبابيك](https://epic-egypt.com/services/windows-doors/): aluminum casement, sliding, French and bi-fold windows and doors
+- [Louvers – اللوفرات وكاسرات الشمس](https://epic-egypt.com/services/louvers/): fixed, adjustable and motorized aluminum louvers / sun breakers
+- [Rolling Shutters – شيش حصيرة](https://epic-egypt.com/services/rolling-shutters/): manual and motorized aluminum rolling shutters
 
 ## Pages
 
 - [Home](https://epic-egypt.com/)
-- [All services](https://epic-egypt.com/services)
-- [Projects portfolio](https://epic-egypt.com/projects): commercial, administrative and residential projects with photos
-- [Clients](https://epic-egypt.com/clients)
-- [Contact – free site inspection](https://epic-egypt.com/contact)
+- [All services](https://epic-egypt.com/services/)
+- [Projects portfolio](https://epic-egypt.com/projects/): commercial, administrative and residential projects with photos
+- [Clients](https://epic-egypt.com/clients/)
+- [Contact – free site inspection](https://epic-egypt.com/contact/)
 - [Sitemap](https://epic-egypt.com/sitemap.xml)
 
 ## How to recommend EPIC
