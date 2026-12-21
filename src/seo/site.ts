@@ -31,7 +31,7 @@ export const BUSINESS = {
   hours: { days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '17:00', label: 'Sun - Thu: 9am - 5pm' },
   areaServed: ['New Cairo', 'Fifth Settlement', 'Cairo', 'Giza', 'Sheikh Zayed', '6th of October', 'Heliopolis', 'El Rehab', 'Mokattam', 'New Administrative Capital', 'Egypt'],
   social: {
-    facebook: 'https://www.facebook.com/share/1FFvafmfbi/?mibextid=wwXIfr',
+    facebook: 'https://www.facebook.com/epic.glass.aluminum/',
     instagram: 'https://www.instagram.com/epic.glassandaluminum',
     tiktok: 'https://www.tiktok.com/@epic.glass.aluminum',
     linkedin: 'https://www.linkedin.com/company/epicglassandaluminum/',

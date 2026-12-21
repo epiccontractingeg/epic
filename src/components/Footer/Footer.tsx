@@ -70,7 +70,7 @@ const Footer: React.FC = () => {
           <motion.div className="footer-social" variants={itemVariants}>
             <h4>Follow Us</h4>
             <div className="social-icons">
-              <a href="https://www.facebook.com/share/1FFvafmfbi/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a href="https://www.facebook.com/epic.glass.aluminum/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <i className="fab fa-facebook-f"></i>
               </a>
               <a href="https://www.instagram.com/epic.glassandaluminum?igsh=MXZjZXkwY3E4ejFqcg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
