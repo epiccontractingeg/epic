@@ -2,47 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <script>
+      // Old links used "#/page" (hash routing). Move them to the real URL before the app starts,
+      // so links already shared on WhatsApp/Facebook keep working.
+      (function () {
+        var h = window.location.hash;
+        if (h && h.indexOf('#/') === 0) {
+          window.history.replaceState(null, '', h.slice(1) || '/');
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>EPIC Glass &amp; Aluminum | Glass &amp; Aluminum Contractor in Cairo, Egypt | ايبيك للزجاج والألومنيوم</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Glass facades, curtain walls, aluminum doors &amp; windows, glass handrails, shower cabins and partitions in New Cairo since 2015. 450+ projects for Starbucks, Krispy Kreme, Buffalo Burger &amp; more. واجهات زجاج، كرتن وول، ألومنيوم – التجمع الخامس."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://epic-egypt.com/" />
+    <meta name="theme-color" content="#1D1D1D" />
+    <meta name="author" content="EPIC Glass &amp; Aluminum" />
+    <meta name="geo.region" content="EG-C" />
+    <meta name="geo.placename" content="New Cairo" />
+    <meta name="geo.position" content="30.00175;31.4607778" />
+    <meta name="ICBM" content="30.00175, 31.4607778" />
 
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <!-- Open Graph: Facebook, Instagram, WhatsApp, LinkedIn link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EPIC Glass &amp; Aluminum" />
+    <meta property="og:title" content="EPIC Glass &amp; Aluminum | Glass &amp; Aluminum Contractor in Cairo, Egypt" />
+    <meta property="og:description" content="Glass facades, curtain walls, aluminum doors &amp; windows, handrails and shower cabins in New Cairo since 2015. واجهات زجاج، كرتن وول، ألومنيوم." />
+    <meta property="og:url" content="https://epic-egypt.com/" />
+    <meta property="og:image" content="https://epic-egypt.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EPIC Glass &amp; Aluminum" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EPIC Glass &amp; Aluminum | Glass &amp; Aluminum Contractor in Cairo, Egypt" />
+    <meta name="twitter:description" content="Glass facades, curtain walls, aluminum systems and glass handrails in New Cairo since 2015." />
+    <meta name="twitter:image" content="https://epic-egypt.com/og-image.jpg" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
+    <!-- Search engine ownership checks: paste the codes from Google Search Console,
+         Bing Webmaster Tools and Meta Business Suite here, then rebuild.
+    <meta name="google-site-verification" content="PASTE_GOOGLE_CODE" />
+    <meta name="msvalidate.01" content="PASTE_BING_CODE" />
+    <meta name="facebook-domain-verification" content="PASTE_META_CODE" />
     -->
-    <title>EPIC</title>
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>EPIC Glass &amp; Aluminum – Glass &amp; Aluminum Contractor in New Cairo, Egypt</h1>
+      <p>Glass facades, curtain walls, aluminum doors and windows, glass handrails, shower cabins, partitions, photocell doors, mirrors, pergolas, louvers and rolling shutters. Building 19, El Narges Buildings, Fifth Settlement, New Cairo. Phone 01066776950 · info@epic-egypt.com</p>
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

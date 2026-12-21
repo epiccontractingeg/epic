@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "EPIC",
+  "name": "EPIC Glass & Aluminum",
+  "description": "Glass & aluminum contractor in New Cairo, Egypt",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +19,8 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#1D1D1D",
   "background_color": "#ffffff"
 }

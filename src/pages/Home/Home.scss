@@ -566,3 +566,56 @@
     color: $white;
   }
 }
+// ---- SEO additions ----
+.home-page {
+  .hero-kicker {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    opacity: 0.85;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title-link {
+    color: inherit;
+    &:hover { color: $primary-color; }
+  }
+
+  .home-ar {
+    font-family: 'IBM Plex Sans Arabic', $font-family-primary;
+    background-color: $gray-light;
+
+    h2 { font-family: inherit; font-size: 1.75rem; }
+    p { line-height: 1.9; }
+
+    .home-ar-services {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+
+      a {
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border: 1px solid $primary-color;
+        border-radius: 999px;
+      }
+    }
+  }
+
+  .home-faq {
+    details {
+      max-width: 900px;
+      margin: 0 auto;
+      border-bottom: 1px solid $gray;
+      padding: 1rem 0;
+
+      &[lang='ar'] { font-family: 'IBM Plex Sans Arabic', $font-family-primary; }
+      summary { cursor: pointer; font-weight: 600; }
+      p { margin: 0.5rem 0 0; line-height: 1.7; }
+    }
+  }
+}

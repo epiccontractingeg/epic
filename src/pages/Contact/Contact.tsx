@@ -1,6 +1,8 @@
 import React, { useState, useRef, memo } from 'react';
 import { motion } from 'framer-motion';
 import Map, { MapRef } from '../../components/Map/Map';
+import Seo from '../../seo/Seo';
+import { BUSINESS, breadcrumbSchema } from '../../seo/site';
 import './Contact.scss';
 
 const Contact: React.FC = () => {
@@ -111,6 +113,12 @@ const Contact: React.FC = () => {
       exit="exit"
       variants={pageVariants}
     >
+      <Seo
+        title="Contact Us – Free Site Inspection | تواصل معنا"
+        description={`Contact EPIC Glass & Aluminum, Building 19 El Narges, Fifth Settlement, New Cairo. Call ${BUSINESS.phoneLocal} or email ${BUSINESS.email} for a free site inspection and quotation. اتصل بنا لمعاينة مجانية.`}
+        path="/contact"
+        jsonLd={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
+      />
       {/* Hero Section */}
       <section className="page-hero">
         <div className="page-hero-content">
@@ -145,7 +153,7 @@ const Contact: React.FC = () => {
                 <i className="fas fa-phone-alt"></i>
               </div>
               <h3>Call Us</h3>
-              <p>Phone: +201012345678</p>
+              <p>Phone: <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLocal}</a></p>
             </div>
             
             <div className="info-card">
@@ -153,7 +161,7 @@ const Contact: React.FC = () => {
                 <i className="fas fa-envelope"></i>
               </div>
               <h3>Email Us</h3>
-              <p>info@epic-egypt.com</p>
+              <p><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
             </div>
             
             <div className="info-card">

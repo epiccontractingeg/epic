@@ -1,7 +1,10 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Seo from '../../seo/Seo';
+import { SERVICES, breadcrumbSchema } from '../../seo/site';
 import './Services.scss';
+import './ServiceDetail.scss';
 
 const Services: React.FC = () => {
   // Animation variants
@@ -25,180 +28,23 @@ const Services: React.FC = () => {
     }
   };
 
-  // Services data
-  const services = [
-    {
-      id: 1,
-      title: 'Glass Facades',
-      icon: 'building',
-      description: 'Our glass facade systems provide modern, frameless solutions including Jumbo systems and Spider fixings. These innovative installations create stunning architectural designs with maximum transparency and minimal structural interruption.',
-      features: [
-        'Frameless Glass Systems',
-        'Jumbo Glass Panels',
-        'Spider Fixings',
-        'Structural Glazing',
-        'Energy-Efficient Glass',
-        'Custom Shapes & Designs'
-      ]
-    },
-    {
-      id: 2,
-      title: 'Curtain Walls',
-      icon: 'columns',
-      description: 'High-quality curtain wall systems designed for commercial and residential buildings. Our curtain walls combine structural integrity with aesthetic appeal, providing excellent thermal performance and natural lighting.',
-      features: [
-        'Stick Curtain Walls',
-        'Unitized Systems',
-        'Semi-Unitized Walls',
-        'Blast Resistant Glass',
-        'Thermal Break Systems',
-        'Custom Finishes'
-      ]
-    },
-    {
-      id: 3,
-      title: 'Aluminum Systems',
-      icon: 'cogs',
-      description: 'Comprehensive aluminum solutions including sliding, hinged, and folding doors, windows, and slim partitions. Our aluminum systems are designed for durability, energy efficiency, and modern aesthetics.',
-      features: [
-        'Sliding Doors',
-        'Hinged Doors',
-        'Folding Doors',
-        'Sliding Windows',
-        'Casement Windows',
-        'Slim Partitions'
-      ]
-    },
-    {
-      id: 4,
-      title: 'Glass Handrails',
-      icon: 'grip-lines',
-      description: 'Durable glass handrail systems that combine safety with contemporary design. Our glass handrails provide unobstructed views while meeting all safety standards and building codes.',
-      features: [
-        'Frameless Glass Rails',
-        'Laminated Safety Glass',
-        'Stainless Steel Supports',
-        'Custom Heights',
-        'Corner Solutions',
-        'Indoor & Outdoor Use'
-      ]
-    },
-    {
-      id: 5,
-      title: 'Shower Cabinets',
-      icon: 'bath',
-      description: 'Premium shower enclosure solutions that combine elegant design with superior functionality. Our shower cabinets feature high-quality glass and aluminum construction for long-lasting performance.',
-      features: [
-        'Frameless Designs',
-        'Sliding Doors',
-        'Hinged Doors',
-        'Corner Solutions',
-        'Walk-in Enclosures',
-        'Custom Hardware'
-      ]
-    },
-    {
-      id: 6,
-      title: 'Partitions',
-      icon: 'divide',
-      description: 'Durable aluminum partition systems designed for both residential and commercial spaces. Our partitions provide flexible space division with excellent acoustic and thermal properties.',
-      features: [
-        'Office Partitions',
-        'Room Dividers',
-        'Sliding Partitions',
-        'Folding Systems',
-        'Glass & Aluminum',
-        'Acoustic Solutions'
-      ]
-    },
-    {
-      id: 7,
-      title: 'Photocell Doors',
-      icon: 'door-open',
-      description: 'Modern automatic door systems with photocell technology for enhanced safety and convenience. Our photocell doors combine sleek design with reliable automated operation.',
-      features: [
-        'Automatic Operation',
-        'Safety Sensors',
-        'Energy Efficiency',
-        'Weather Resistance',
-        'Custom Programming',
-        'Maintenance Access'
-      ]
-    },
-    {
-      id: 8,
-      title: 'Mirror Works',
-      icon: 'square',
-      description: 'Custom designed mirror installations that enhance any space with modern style and functionality. Our mirror works include decorative elements, bathroom mirrors, and architectural features.',
-      features: [
-        'Decorative Mirrors',
-        'Bathroom Mirrors',
-        'Architectural Features',
-        'Backlit Mirrors',
-        'Custom Shapes',
-        'Safety Glass Options'
-      ]
-    },
-    {
-      id: 9,
-      title: 'Pergolas',
-      icon: 'umbrella-beach',
-      description: 'Customized pergola systems that provide outdoor shade and architectural interest. Our pergolas combine aluminum construction with glass elements for modern outdoor living spaces.',
-      features: [
-        'Aluminum Frames',
-        'Glass Roofs',
-        'Retractable Systems',
-        'Custom Designs',
-        'Weather Protection',
-        'Lighting Integration'
-      ]
-    },
-    {
-      id: 10,
-      title: 'Windows & Doors',
-      icon: 'window-maximize',
-      description: 'Premium window and door solutions combining style with superior functionality. Our systems offer excellent thermal performance, security, and contemporary design.',
-      features: [
-        'Casement Windows',
-        'Sliding Windows',
-        'French Doors',
-        'Bi-fold Doors',
-        'Security Features',
-        'Energy Efficiency'
-      ]
-    },
-    {
-      id: 11,
-      title: 'Louvers',
-      icon: 'wind',
-      description: 'Aluminum and metal louver systems in all profile types for ventilation and light control. Our louvers provide excellent air flow while offering protection from sun and rain.',
-      features: [
-        'Fixed Louvers',
-        'Adjustable Blades',
-        'Motorized Systems',
-        'Custom Profiles',
-        'Weather Protection',
-        'Insect Screens'
-      ]
-    },
-    {
-      id: 12,
-      title: 'Rolling Shutters',
-      icon: 'shield-alt',
-      description: 'Premium quality aluminum rolling shutter systems designed for maximum safety and security. Our rolling shutters combine durability with sleek design for residential and commercial applications.',
-      features: [
-        'Manual Operation',
-        'Motorized Systems',
-        'Security Grilles',
-        'Insulated Options',
-        'Custom Colors',
-        'Remote Control'
-      ]
-    }
-  ];
+  // Services data (shared with the service pages and structured data)
+  const services = SERVICES.map((s, i) => ({ id: i + 1, ...s }));
 
   return (
     <div className="services-page">
+      <Seo
+        title="Glass & Aluminum Services in Cairo | خدمات الزجاج والألومنيوم"
+        description="Glass facades, curtain walls, aluminum doors & windows, glass handrails, shower cabins, partitions, photocell doors, pergolas, louvers & rolling shutters by EPIC, New Cairo. واجهات زجاج، كرتن وول، ألومنيوم."
+        path="/services"
+        keywords={SERVICES.flatMap((s) => s.keywords.slice(0, 2))}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+          ]),
+        ]}
+      />
       {/* Hero Section */}
       <section className="page-hero">
         <div className="page-hero-content">
@@ -249,8 +95,11 @@ const Services: React.FC = () => {
                   <div className="service-icon">
                     {index+1}
                   </div>
-                  <h3>{service.title}</h3>
+                  <h3>
+                    <Link to={`/services/${service.slug}`} className="service-title-link">{service.title}</Link>
+                  </h3>
                 </div>
+                <p className="service-ar" lang="ar" dir="rtl">{service.titleAr}</p>
                 <p>{service.description}</p>
                 <ul className="service-features">
                   {service.features.map((feature, i) => (
@@ -261,6 +110,7 @@ const Services: React.FC = () => {
                   ))}
                 </ul>
                 <div className="service-footer">
+                  <Link to={`/services/${service.slug}`} className="btn btn-primary" aria-label={`${service.title} details`}>Details</Link>{' '}
                   <Link to="/contact" className="btn btn-outline">Request Quote</Link>
                 </div>
               </motion.div>

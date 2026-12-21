@@ -1,13 +1,12 @@
 import React, { memo } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import Seo from '../../seo/Seo';
+import { PROJECTS, projectPath, breadcrumbSchema } from '../../seo/site';
 import './Projects.scss';
 
-// Import project data
-import projectData from '../../data.json';
 
 const Projects: React.FC = () => {
-  const navigate = useNavigate();
   // Animation variants - optimized for performance
   const pageVariants = {
     initial: { opacity: 0 },
@@ -47,22 +46,8 @@ const Projects: React.FC = () => {
     'Residential'
   ];
   
-  // Transform project data into flat array
-  const projects = React.useMemo(() => {
-    const transformedProjects: any[] = [];
-    Object.entries(projectData).forEach(([category, projectsObj]: [string, any]) => {
-      Object.entries(projectsObj).forEach(([title, projectData]: [string, any]) => {
-        transformedProjects.push({
-          id: `${category}-${title.replace(/\s+/g, '-').toLowerCase()}`,
-          category: category.charAt(0).toUpperCase() + category.slice(1),
-          title: title.charAt(0).toUpperCase() + title.slice(1),
-          thumbnail: projectData.thumbnail,
-          images: projectData.images || []
-        });
-      });
-    });
-    return transformedProjects;
-  }, []);
+  // Shared project list (clean URLs + proper brand names)
+  const projects = React.useMemo(() => PROJECTS.map((p) => ({ ...p, id: p.slug, title: p.name, category: p.categoryLabel, href: projectPath(p) })), []);
   
   // State for active category filter
   const [activeCategory, setActiveCategory] = React.useState('All');
@@ -80,6 +65,12 @@ const Projects: React.FC = () => {
       exit="exit"
       variants={pageVariants}
     >
+      <Seo
+        title="Projects Portfolio – Glass & Aluminum Works in Cairo"
+        description={`Portfolio of ${PROJECTS.length} glass & aluminum projects by EPIC in Cairo: Starbucks, Krispy Kreme, Buffalo Burger, Under Armour, Neil Barrett, Second Cup, offices and villas. مشروعات ايبيك.`}
+        path="/projects"
+        jsonLd={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])]}
+      />
       {/* Hero Section */}
       <section className="page-hero">
         <div className="page-hero-content">
@@ -127,18 +118,16 @@ const Projects: React.FC = () => {
                 key={project.id}
                 variants={itemVariants}
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                onClick={() => navigate(`/projects/${project.category.toLowerCase()}/${project.id}`)}
-                style={{ cursor: 'pointer' }}
               >
                 <div className="project-image">
-                  <img src={project.thumbnail} alt={project.title} />
+                  <img src={project.thumbnail} alt={` – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
                   <div className="project-overlay">
-                    <button className="btn-view" onClick={(e) => { e.stopPropagation(); navigate(`/projects/${project.category.toLowerCase()}/${project.id}`); }}>View Project</button>
+                    <Link className="btn-view" to={project.href}>View Project</Link>
                   </div>
                   <span className="category-tag">{project.category}</span>
                 </div>
                 <div className="project-info">
-                  <h3>{project.title}</h3>
+                  <h3><Link to={project.href} className="project-title-link">{project.title}</Link></h3>
                 </div>
               </motion.div>
             ))}
@@ -252,7 +241,7 @@ const Projects: React.FC = () => {
           <motion.div className="cta-content" variants={itemVariants}>
             <h2>Ready to Start Your Project?</h2>
             <p>Contact us today to discuss your glass and aluminum project requirements.</p>
-            <button className="btn btn-primary">Get in Touch</button>
+            <Link to="/contact" className="btn btn-primary">Get in Touch</Link>
           </motion.div>
         </div>
       </section>

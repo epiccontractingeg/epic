@@ -1,0 +1,98 @@
+@import '../../styles/variables.scss';
+
+.ar,
+[lang='ar'] {
+  font-family: 'IBM Plex Sans Arabic', $font-family-primary;
+}
+
+.services-page .service-card {
+  .service-title-link {
+    color: inherit;
+    &:hover { color: $primary-color; }
+  }
+  .service-ar {
+    color: $gray-medium;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.service-detail-page {
+  .page-hero-content .ar {
+    font-size: 1.5rem;
+    margin-top: $spacing-sm;
+  }
+
+  .breadcrumbs {
+    font-size: 0.9rem;
+    color: $gray-medium;
+    margin-bottom: $spacing-xl;
+
+    a {
+      color: $gray-medium;
+      &:hover { color: $primary-color; }
+    }
+  }
+
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+
+    @media (min-width: $breakpoint-lg) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .service-detail-text {
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.25rem; margin-top: $spacing-lg; }
+    p { line-height: 1.8; }
+  }
+
+  .service-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+
+    i { color: $primary-color; margin-right: $spacing-xs; }
+  }
+
+  .service-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+  }
+
+  .service-faq {
+    margin-top: $spacing-xxl;
+
+    details {
+      border-bottom: 1px solid $gray;
+      padding: $spacing-md 0;
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      p { margin: $spacing-sm 0 0; line-height: 1.7; }
+    }
+  }
+
+  .service-related {
+    margin-top: $spacing-xxl;
+
+    .other-services {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-sm;
+
+      @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Seo from '../../seo/Seo';
+import { breadcrumbSchema } from '../../seo/site';
 import './Clients.scss';
 
 const Clients: React.FC = () => {
@@ -105,21 +107,21 @@ const fAndBClients = [
   // Case studies data
   const caseStudies = [
     {
-      id: 'commercial-buffalo-burger---5th-settlement',
+      id: 'buffalo-burger-5th-settlement',
       title: 'Buffalo Burger - 5th Settlement',
       category: 'Commercial',
       description: 'A comprehensive glazing solution for this popular restaurant chain, featuring custom storefront systems and interior glass partitions.',
       thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/Buffalo burger - 5th settlement/thumb.webp'
     },
     {
-      id: 'administrative-geidia-hq---el-mokattam',
+      id: 'geidia-hq-el-mokattam',
       title: 'Geidia HQ - El Mokattam',
       category: 'Administrative',
       description: 'Comprehensive glass facade and interior solutions for this corporate headquarters, featuring modern office spaces and premium architectural elements.',
       thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/administrative/Geidia HQ - El mokattam/thumb.webp'
     },
     {
-      id: 'residential-villa-307---kattameya-dunes',
+      id: 'villa-307-kattameya-dunes',
       title: 'Villa 307 - Kattameya Dunes',
       category: 'Residential',
       description: 'Custom glass railings, shower enclosures, and decorative glass elements for this luxury villa project.',
@@ -129,6 +131,12 @@ const fAndBClients = [
 
   return (
     <div className="clients-page">
+      <Seo
+        title="Our Clients – Brands, Banks & Developers"
+        description="EPIC Glass & Aluminum has delivered glass and aluminum works for 200+ clients in Egypt: F&B brands like Starbucks, Krispy Kreme and Buffalo Burger, retail brands like Under Armour and Neil Barrett, banks and corporates. عملاء ايبيك."
+        path="/clients"
+        jsonLd={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Clients', path: '/clients' }])]}
+      />
       {/* Hero Section */}
       <section className="page-hero">
         <div className="page-hero-content">

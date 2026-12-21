@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { BUSINESS, SERVICES } from '../../seo/site';
 import './Footer.scss';
 
 const Footer: React.FC = () => {
@@ -36,6 +37,12 @@ const Footer: React.FC = () => {
           <motion.div className="footer-logo" variants={itemVariants}>
             <h3>EPIC <span className="highlight">Glass & Aluminum</span></h3>
             <p>Transforming spaces with premium glass and aluminum solutions.</p>
+            <p lang="ar" dir="rtl">ايبيك للزجاج والألومنيوم – واجهات زجاج، كرتن وول، أبواب وشبابيك ألومنيوم.</p>
+            <ul className="footer-services">
+              {SERVICES.slice(0, 6).map((s) => (
+                <li key={s.slug}><Link to={`/services/${s.slug}`}>{s.title}</Link></li>
+              ))}
+            </ul>
           </motion.div>
           
           <motion.div className="footer-links" variants={itemVariants}>
@@ -51,9 +58,13 @@ const Footer: React.FC = () => {
           
           <motion.div className="footer-contact" variants={itemVariants}>
             <h4>Contact Us</h4>
-            <p><strong>Address:</strong> New cairo, 5th settlement, El Narges B 19, 4th floor</p>
-            <p><strong>Phone:</strong> 01099068561</p>
-            <p><strong>Email:</strong> info@epic-egypt.com</p>
+            <address>
+              <p><strong>Address:</strong> <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer">Building 19, El Narges Buildings, 4th floor, Fifth Settlement, New Cairo, Egypt</a></p>
+              <p lang="ar" dir="rtl">عمارة 19، عمارات النرجس، الدور الرابع، التجمع الخامس، القاهرة الجديدة</p>
+              <p><strong>Phone:</strong> <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLocal}</a></p>
+              <p><strong>Email:</strong> <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
+              <p><strong>Hours:</strong> {BUSINESS.hours.label}</p>
+            </address>
           </motion.div>
           
           <motion.div className="footer-social" variants={itemVariants}>

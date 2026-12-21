@@ -1,6 +1,8 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Seo from '../../seo/Seo';
+import { BUSINESS, PROJECTS, SERVICES, GENERAL_FAQS, faqSchema, projectPath } from '../../seo/site';
 import './Home.scss';
 
 const Home: React.FC = () => {
@@ -35,29 +37,20 @@ const Home: React.FC = () => {
   };
 
   // Featured projects data
-  const featuredProjects = [
-    {
-      id: 'commercial-krespe-kreme---elsheikh-zayed',
-      title: 'Krespe Kreme - Elsheikh Zayed',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/krespe%20kreme%20-%20elsheikh%20zayed/thumb.webp',
-      category: 'Commercial'
-    },
-    {
-      id: 'commercial-second-cup',
-      title: 'Second Cup',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/second%20cup/thumb.webp',
-      category: 'Commercial'
-    },
-    {
-      id: 'commercial-vasko',
-      title: 'Vasko',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/vasko/thumb.webp',
-      category: 'Commercial'
-    }
-  ];
+  const featuredProjects = ['krespe kreme - elsheikh zayed', 'second cup', 'vasko']
+    .map((key) => PROJECTS.find((p) => p.key.toLowerCase() === key))
+    .filter((p): p is (typeof PROJECTS)[number] => !!p)
+    .map((p) => ({ id: p.slug, title: p.name, thumbnail: p.thumbnail, category: p.categoryLabel, href: projectPath(p) }));
 
   return (
     <div className="home-page">
+      <Seo
+        title="EPIC Glass & Aluminum | Glass & Aluminum Contractor in Cairo, Egypt | ايبيك للزجاج والألومنيوم"
+        description="Glass facades, curtain walls, aluminum doors & windows, glass handrails, shower cabins and partitions in New Cairo since 2015. 450+ projects for Starbucks, Krispy Kreme, Buffalo Burger & more. واجهات زجاج، كرتن وول، ألومنيوم – التجمع الخامس."
+        path="/"
+        keywords={['glass and aluminum company Egypt', 'aluminum contractor Cairo', 'glass facade New Cairo', 'curtain wall Egypt', 'شركة زجاج وألومنيوم', 'شركة ألومنيوم التجمع الخامس', 'واجهات زجاج', 'كرتن وول']}
+        jsonLd={[faqSchema(GENERAL_FAQS)]}
+      />
       {/* Hero Section */}
       <section className="hero">
         <div className="hero-content">
@@ -68,6 +61,7 @@ const Home: React.FC = () => {
             variants={containerVariants}
           >
             <motion.h1 variants={itemVariants}>
+              <span className="hero-kicker">EPIC Glass &amp; Aluminum — Glass &amp; Aluminum Contractor in Cairo, Egypt</span>
               <span className="highlight">WHY CHOOSE</span> EPIC
             </motion.h1>
             <motion.p variants={itemVariants}>
@@ -506,13 +500,13 @@ const Home: React.FC = () => {
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
               >
                 <div className="project-image">
-                  <img src={project.thumbnail} alt={project.title} />
+                  <img src={project.thumbnail} alt={` – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
                   <div className="project-overlay">
-                    <Link to={`/projects/${project.category.toLowerCase()}/${project.id}`} className="btn btn-primary">View Project</Link>
+                    <Link to={project.href} className="btn btn-primary">View Project</Link>
                   </div>
                 </div>
                 <div className="project-info">
-                  <h3>{project.title}</h3>
+                  <h3><Link to={project.href} className="project-title-link">{project.title}</Link></h3>
                   <p>{project.category}</p>
                 </div>
               </motion.div>
@@ -531,8 +525,41 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section cta">
+      {/* Arabic intro + FAQ (for Google Arabic searches and AI assistants) */}
+      <section className="section home-ar" lang="ar" dir="rtl">
+        <div className="container">
+          <h2>ايبيك للزجاج والألومنيوم – التجمع الخامس، القاهرة الجديدة</h2>
+          <p>{BUSINESS.descriptionAr}</p>
+          <ul className="home-ar-services">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`}>{s.titleAr}</Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            للتواصل وطلب معاينة مجانية: <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLocal}</a> –{' '}
+            <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="section home-faq">
+        <div className="container">
+          <h2 className="text-center">Frequently Asked Questions</h2>
+          {GENERAL_FAQS.map((f) => {
+            const ar = /[\u0600-\u06FF]/.test(f.q);
+            return (
+              <details key={f.q} lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CTA Section */}      <section className="section cta">
         <div className="container">
           <motion.div 
             className="cta-content"

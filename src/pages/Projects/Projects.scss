@@ -574,3 +574,11 @@
     }
   }
 }
+.projects-page .project-title-link {
+  color: inherit;
+  &:hover { color: $primary-color; }
+}
+.project-detail-page .project-back {
+  margin: 2rem 0;
+}
+
