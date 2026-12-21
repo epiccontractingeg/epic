@@ -55,3 +55,8 @@ npm ci
 npm run build     # بيبني ويعمل prerender و sitemap (محتاج Chrome أو Edge على الجهاز)
 npm run deploy    # بيرفع على GitHub Pages (فرع gh-pages)
 ```
+
+لو `npm run deploy` وقف على Windows برسالة `Filename too long`، حدّد فولدر مؤقت بمسار قصير قبل الأمر:
+```
+$env:CACHE_DIR = "C:\ghp-cache"; npm run deploy
+```
