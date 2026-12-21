@@ -54,7 +54,8 @@
 - الكود في `public/index.html`. بيشتغل على epic-egypt.com بس، ومش بيشتغل على localhost ولا وقت الـ prerender.
 - الأحداث: `click_call` و`click_email` و`click_whatsapp` و`click_directions` و`click_social`. زيارات الصفحات بتتسجّل لوحدها (Enhanced measurement).
 - مربوط بـ Search Console، فكلمات البحث هتظهر جوه Analytics.
-- **بعد أول ضغطة حقيقية على التليفون أو الإيميل:** من Admin ← Events، علّم النجمة جنب `click_call` و`click_email` و`click_whatsapp` علشان يتحسبوا Key events.
+- `click_call` و`click_email` و`click_whatsapp` متسجلين Key events (من غير قيمة فلوس). لو ضفت حدث تواصل جديد في الكود، سجّله من Admin ← Events ← Create event ← Create with code وفعّل Mark as key event.
+- لسه: تحديث معاينة اللينك على Facebook من Sharing Debugger (محتاج تسجيل دخول Facebook): developers.facebook.com/tools/debug ← حط https://epic-egypt.com/ ← Scrape Again.
 
 ## إزاي تبني وترفع
 ```
