@@ -315,7 +315,7 @@ export const businessSchema = () => ({
     name: 'Glass & Aluminum Services',
     itemListElement: SERVICES.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, alternateName: s.titleAr, url: `${SITE_URL}/services/${s.slug}` },
+      itemOffered: { '@type': 'Service', name: s.title, alternateName: s.titleAr, url: `${SITE_URL}/services/${s.slug}/` },
     })),
   },
 });
@@ -338,7 +338,7 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: it.name,
-    item: `${SITE_URL}${it.path}`,
+    item: `${SITE_URL}${it.path === '/' ? '/' : it.path + '/'}`,
   })),
 });
 

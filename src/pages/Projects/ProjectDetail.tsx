@@ -48,7 +48,7 @@ const ProjectDetail: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'CreativeWork',
             name: `${project.name} – glass & aluminum works`,
-            url: `${SITE_URL}${path}`,
+            url: `${SITE_URL}${path}/`,
             genre: `${project.categoryLabel} project`,
             creator: { '@id': `${SITE_URL}/#business` },
             image: images.map((src) => ({ '@type': 'ImageObject', contentUrl: src, caption: project.name })),

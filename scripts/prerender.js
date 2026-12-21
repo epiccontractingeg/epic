@@ -166,7 +166,7 @@ async function autoScroll(page) {
   const urls = results
     .map(
       (r) =>
-        `  <url>\n    <loc>${SITE}${r.route === '/' ? '/' : r.route}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority(r.route)}</priority>\n` +
+        `  <url>\n    <loc>${SITE}${r.route === '/' ? '/' : r.route + '/'}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority(r.route)}</priority>\n` +
         (r.route.startsWith('/projects/')
           ? r.images.slice(0, 20).map((src) => `    <image:image><image:loc>${esc(src)}</image:loc></image:image>\n`).join('')
           : '') +

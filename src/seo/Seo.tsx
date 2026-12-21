@@ -40,7 +40,8 @@ const setLink = (rel: string, href: string) => {
  */
 const Seo: React.FC<SeoProps> = ({ title, description, path, image, keywords, type = 'website', jsonLd = [], noindex }) => {
   const fullTitle = path === '/' ? title : `${title} | ${BUSINESS.name}`;
-  const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+  // GitHub Pages serves every page as a folder, so the real URL ends with "/".
+  const url = `${SITE_URL}${path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`}`;
   const img = image || BUSINESS.image;
   const ld = JSON.stringify(jsonLd);
   const kw = (keywords || []).join(', ');

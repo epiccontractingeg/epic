@@ -33,7 +33,7 @@ const ServiceDetail: React.FC = () => {
     alternateName: service.titleAr,
     serviceType: service.title,
     description: `${service.description} ${service.descriptionAr}`,
-    url: `${SITE_URL}${path}`,
+    url: `${SITE_URL}${path}/`,
     provider: { '@id': `${SITE_URL}/#business` },
     areaServed: { '@type': 'Country', name: 'Egypt' },
   };
