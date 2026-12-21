@@ -49,6 +49,13 @@
 - نصوص `alt` لصور لوجوهات العملاء في صفحة Clients لسه "Client 1، Client 2…". محتاجة أسماء البراندات الحقيقية.
 - فورم التواصل في صفحة Contact مش بيبعت الرسايل لأي حد (بيظهر "Thank you" بس). لازم يتربط بإيميل أو WhatsApp.
 
+## Google Analytics 4
+- الحساب: epic.contracting.eg@gmail.com. الـ Property: epic-egypt.com، والـ Measurement ID: `G-Q557Q15EZK`.
+- الكود في `public/index.html`. بيشتغل على epic-egypt.com بس، ومش بيشتغل على localhost ولا وقت الـ prerender.
+- الأحداث: `click_call` و`click_email` و`click_whatsapp` و`click_directions` و`click_social`. زيارات الصفحات بتتسجّل لوحدها (Enhanced measurement).
+- مربوط بـ Search Console، فكلمات البحث هتظهر جوه Analytics.
+- **بعد أول ضغطة حقيقية على التليفون أو الإيميل:** من Admin ← Events، علّم النجمة جنب `click_call` و`click_email` و`click_whatsapp` علشان يتحسبوا Key events.
+
 ## إزاي تبني وترفع
 ```
 npm ci
