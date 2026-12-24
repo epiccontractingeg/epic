@@ -286,6 +286,13 @@
           opacity: 0;
           transition: $transition-normal;
           
+          // The whole photo opens the project (touch screens have no hover)
+          a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+          }
+          
           .btn-view {
             background-color: $white;
             color: $primary-color;

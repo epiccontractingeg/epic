@@ -120,7 +120,7 @@ const Projects: React.FC = () => {
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
               >
                 <div className="project-image">
-                  <img src={project.thumbnail} alt={` – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
+                  <img src={project.thumbnail} alt={`${project.title} – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
                   <div className="project-overlay">
                     <Link className="btn-view" to={project.href}>View Project</Link>
                   </div>

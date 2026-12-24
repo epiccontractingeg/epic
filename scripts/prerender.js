@@ -134,7 +134,7 @@ async function autoScroll(page) {
       description: (document.querySelector('meta[name="description"]') || {}).content || '',
       images: Array.from(document.querySelectorAll('main img'))
         .map((i) => i.currentSrc || i.src)
-        .filter((s) => /^https?:/.test(s) && !/localhost/.test(s)),
+        .filter((s) => /\/photos\//.test(s)),
       html: '<!DOCTYPE html>\n' + document.documentElement.outerHTML,
     }));
 
@@ -149,7 +149,7 @@ async function autoScroll(page) {
     const outDir = route === '/' ? BUILD : path.join(BUILD, ...route.split('/').filter(Boolean));
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), data.html.replace(new RegExp(ORIGIN, 'g'), SITE));
-    results.push({ route, title: data.title, description: data.description, images: [...new Set(data.images)] });
+    results.push({ route, title: data.title, description: data.description, images: [...new Set(data.images)].map((src) => src.replace(ORIGIN, SITE)) });
     console.log(`ok   ${route}  —  ${data.title}`);
   }
 

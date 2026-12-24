@@ -30,78 +30,77 @@ const Clients: React.FC = () => {
   // Client logos data organized by categories
 
 const fAndBClients = [
-  { id: 1, name: 'Client 1', image: require('../../assets/images/f&b/1.webp') },
-  { id: 2, name: 'Client 2', image: require('../../assets/images/f&b/2.webp') },
-  { id: 3, name: 'Client 3', image: require('../../assets/images/f&b/3.webp') },
-  { id: 4, name: 'Client 4', image: require('../../assets/images/f&b/4.webp') },
-  { id: 5, name: 'Client 5', image: require('../../assets/images/f&b/5.webp') },
-  { id: 6, name: 'Client 6', image: require('../../assets/images/f&b/6.webp') },
-  { id: 7, name: 'Client 7', image: require('../../assets/images/f&b/7.webp') },
-  { id: 9, name: 'Client 9', image: require('../../assets/images/f&b/9.webp') },
-  { id: 10, name: 'Client 10', image: require('../../assets/images/f&b/10.webp') },
-  { id: 11, name: 'Client 11', image: require('../../assets/images/f&b/11.webp') },
-  { id: 13, name: 'Client 13', image: require('../../assets/images/f&b/13.webp') },
-  { id: 14, name: 'Client 14', image: require('../../assets/images/f&b/14.webp') },
-  { id: 15, name: 'Client 15', image: require('../../assets/images/f&b/15.webp') },
-  { id: 16, name: 'Client 16', image: require('../../assets/images/f&b/16.webp') },
-  { id: 17, name: 'Client 17', image: require('../../assets/images/f&b/17.webp') },
-  { id: 18, name: 'Client 18', image: require('../../assets/images/f&b/18.webp') },
-  { id: 19, name: 'Client 19', image: require('../../assets/images/f&b/19.webp') },
-  { id: 20, name: 'Client 20', image: require('../../assets/images/f&b/20.webp') },
-  { id: 21, name: 'Client 21', image: require('../../assets/images/f&b/21.webp') },
-  { id: 22, name: 'Client 22', image: require('../../assets/images/f&b/22.webp') },
+  { id: 1, name: 'Chickin Worx', image: require('../../assets/images/f&b/1.webp') },
+  { id: 2, name: 'Roma Pizza To Go', image: require('../../assets/images/f&b/2.webp') },
+  { id: 3, name: 'Izmir Saray', image: require('../../assets/images/f&b/3.webp') },
+  { id: 4, name: 'Blaze', image: require('../../assets/images/f&b/4.webp') },
+  { id: 5, name: 'Galal Coffee', image: require('../../assets/images/f&b/5.webp') },
+  { id: 6, name: "Bell's", image: require('../../assets/images/f&b/6.webp') },
+  { id: 7, name: 'Vasko Coffee', image: require('../../assets/images/f&b/7.webp') },
+  { id: 9, name: 'Buffalo Burger', image: require('../../assets/images/f&b/9.webp') },
+  { id: 10, name: 'House of Cocoa', image: require('../../assets/images/f&b/10.webp') },
+  { id: 11, name: 'Krispy Kreme', image: require('../../assets/images/f&b/11.webp') },
+  { id: 13, name: 'Haj Arafa', image: require('../../assets/images/f&b/13.webp') },
+  { id: 14, name: 'Etoile Patisserie', image: require('../../assets/images/f&b/14.webp') },
+  { id: 15, name: 'Second Cup', image: require('../../assets/images/f&b/15.webp') },
+  { id: 16, name: "Beano's Café", image: require('../../assets/images/f&b/16.webp') },
+  { id: 17, name: 'Desoky & Soda', image: require('../../assets/images/f&b/17.webp') },
+  { id: 18, name: 'Starbucks', image: require('../../assets/images/f&b/18.webp') },
+  { id: 19, name: 'Circle K', image: require('../../assets/images/f&b/19.webp') },
+  { id: 20, name: 'Juan Valdez Café', image: require('../../assets/images/f&b/20.webp') },
+  { id: 21, name: 'Social Specialty Coffee', image: require('../../assets/images/f&b/21.webp') },
+  { id: 22, name: 'Meat Overdose', image: require('../../assets/images/f&b/22.webp') },
 ];
 
 
   const retailClients = [
-    { id: 1, name: 'Client 1', image: require('../../assets/images/retail/1.webp') },
-    { id: 2, name: 'Client 2', image: require('../../assets/images/retail/2.webp') },
-    { id: 3, name: 'Client 3', image: require('../../assets/images/retail/3.webp') },
-    { id: 4, name: 'Client 4', image: require('../../assets/images/retail/4.webp') },
-    { id: 5, name: 'Client 5', image: require('../../assets/images/retail/5.webp') },
-    { id: 6, name: 'Client 6', image: require('../../assets/images/retail/6.webp') },
-    { id: 7, name: 'Client 7', image: require('../../assets/images/retail/7.webp') },
-    { id: 8, name: 'Client 8', image: require('../../assets/images/retail/8.webp') },
-    { id: 9, name: 'Client 9', image: require('../../assets/images/retail/9.webp') },
-    { id: 10, name: 'Client 10', image: require('../../assets/images/retail/10.webp') },
-    { id: 11, name: 'Client 11', image: require('../../assets/images/retail/11.webp') },
-    { id: 12, name: 'Client 12', image: require('../../assets/images/retail/12.webp') },
-    { id: 13, name: 'Client 13', image: require('../../assets/images/retail/13.webp') },
-    { id: 14, name: 'Client 14', image: require('../../assets/images/retail/14.webp') },
-    { id: 15, name: 'Client 15', image: require('../../assets/images/retail/15.webp') },
-    { id: 16, name: 'Client 16', image: require('../../assets/images/retail/16.webp') },
-    { id: 17, name: 'Client 17', image: require('../../assets/images/retail/17.webp') },
-    { id: 18, name: 'Client 18', image: require('../../assets/images/retail/18.webp') },
-    { id: 19, name: 'Client 19', image: require('../../assets/images/retail/19.webp') },
-    { id: 20, name: 'Client 20', image: require('../../assets/images/retail/20.webp') },
-    { id: 21, name: 'Client 21', image: require('../../assets/images/retail/21.webp') },
-    { id: 22, name: 'Client 22', image: require('../../assets/images/retail/22.webp') },
-    { id: 23, name: 'Client 23', image: require('../../assets/images/retail/23.webp') },
-    { id: 24, name: 'Client 24', image: require('../../assets/images/retail/24.webp') },
-    { id: 27, name: 'Client 27', image: require('../../assets/images/retail/27.webp') },
-    { id: 28, name: 'Client 28', image: require('../../assets/images/retail/28.webp') },
-    { id: 29, name: 'Client 29', image: require('../../assets/images/retail/29.webp') },
-    { id: 30, name: 'Client 30', image: require('../../assets/images/retail/30.webp') },
+    { id: 1, name: 'Under Armour', image: require('../../assets/images/retail/1.webp') },
+    { id: 2, name: 'Armani Exchange', image: require('../../assets/images/retail/2.webp') },
+    { id: 3, name: 'Seraj Salon', image: require('../../assets/images/retail/3.webp') },
+    { id: 4, name: 'Salamlek Home', image: require('../../assets/images/retail/4.webp') },
+    { id: 5, name: 'Samir & Aly', image: require('../../assets/images/retail/5.webp') },
+    { id: 6, name: 'Nile Home', image: require('../../assets/images/retail/6.webp') },
+    { id: 7, name: 'In Your Shoe', image: require('../../assets/images/retail/7.webp') },
+    { id: 8, name: 'Adidas', image: require('../../assets/images/retail/8.webp') },
+    { id: 9, name: 'Fathy Mahmoud', image: require('../../assets/images/retail/9.webp') },
+    { id: 10, name: 'Tie House', image: require('../../assets/images/retail/10.webp') },
+    { id: 11, name: 'Efreshli', image: require('../../assets/images/retail/11.webp') },
+    { id: 12, name: 'Elaraby', image: require('../../assets/images/retail/12.webp') },
+    { id: 13, name: 'Emporio Armani', image: require('../../assets/images/retail/13.webp') },
+    { id: 14, name: 'Daniel Hechter', image: require('../../assets/images/retail/14.webp') },
+    { id: 15, name: 'Activ Abou Alaa', image: require('../../assets/images/retail/15.webp') },
+    { id: 16, name: 'Supeco', image: require('../../assets/images/retail/16.webp') },
+    { id: 17, name: 'LC Waikiki', image: require('../../assets/images/retail/17.webp') },
+    { id: 18, name: 'Neil Barrett', image: require('../../assets/images/retail/18.webp') },
+    { id: 19, name: 'U-Turn', image: require('../../assets/images/retail/19.webp') },
+    { id: 20, name: 'Reebok', image: require('../../assets/images/retail/20.webp') },
+    { id: 21, name: 'DeFacto', image: require('../../assets/images/retail/21.webp') },
+    { id: 22, name: 'Puma', image: require('../../assets/images/retail/22.webp') },
+    { id: 23, name: 'Fitsole', image: require('../../assets/images/retail/23.webp') },
+    { id: 24, name: 'Ravin', image: require('../../assets/images/retail/24.webp') },
+    { id: 27, name: 'Replay', image: require('../../assets/images/retail/27.webp') },
+    { id: 28, name: "Colin's", image: require('../../assets/images/retail/28.webp') },
+    { id: 30, name: "Women'secret", image: require('../../assets/images/retail/30.webp') },
   ];
 
   const corporatesClients = [
-    { id: 1, name: 'Client 1', image: require('../../assets/images/corporates/1.webp') },
-    { id: 2, name: 'Client 2', image: require('../../assets/images/corporates/2.webp') },
-    { id: 3, name: 'Client 3', image: require('../../assets/images/corporates/3.webp') },
-    { id: 4, name: 'Client 4', image: require('../../assets/images/corporates/4.webp') },
-    { id: 5, name: 'Client 5', image: require('../../assets/images/corporates/5.webp') },
-    { id: 6, name: 'Client 6', image: require('../../assets/images/corporates/6.webp') },
-    { id: 7, name: 'Client 7', image: require('../../assets/images/corporates/7.webp') },
-    { id: 8, name: 'Client 8', image: require('../../assets/images/corporates/8.webp') },
-    { id: 9, name: 'Client 9', image: require('../../assets/images/corporates/9.webp') },
-    { id: 10, name: 'Client 10', image: require('../../assets/images/corporates/10.webp') },
-    { id: 11, name: 'Client 11', image: require('../../assets/images/corporates/11.webp') },
-    { id: 12, name: 'Client 12', image: require('../../assets/images/corporates/12.webp') },
-    { id: 13, name: 'Client 13', image: require('../../assets/images/corporates/13.webp') },
-    { id: 14, name: 'Client 14', image: require('../../assets/images/corporates/14.webp') },
-    { id: 15, name: 'Client 15', image: require('../../assets/images/corporates/15.webp') },
-    { id: 16, name: 'Client 16', image: require('../../assets/images/corporates/16.webp') },
-    { id: 17, name: 'Client 17', image: require('../../assets/images/corporates/17.webp') },
+    { id: 1, name: 'Crédit Agricole', image: require('../../assets/images/corporates/1.webp') },
+    { id: 2, name: 'SVT Smart Vehicle Transport', image: require('../../assets/images/corporates/2.webp') },
+    { id: 3, name: 'Konrad Adenauer Stiftung', image: require('../../assets/images/corporates/3.webp') },
+    { id: 4, name: 'Forsa', image: require('../../assets/images/corporates/4.webp') },
+    { id: 5, name: 'Gas Cool', image: require('../../assets/images/corporates/5.webp') },
+    { id: 6, name: 'Geidea', image: require('../../assets/images/corporates/6.webp') },
+    { id: 7, name: 'National Bank of Egypt', image: require('../../assets/images/corporates/7.webp') },
+    { id: 8, name: 'Toyota Egypt', image: require('../../assets/images/corporates/8.webp') },
+    { id: 9, name: 'Renault', image: require('../../assets/images/corporates/9.webp') },
+    { id: 10, name: 'CIB', image: require('../../assets/images/corporates/10.webp') },
+    { id: 11, name: 'Suez Canal Bank', image: require('../../assets/images/corporates/11.webp') },
+    { id: 12, name: 'ADIB', image: require('../../assets/images/corporates/12.webp') },
+    { id: 13, name: 'Vodafone', image: require('../../assets/images/corporates/13.webp') },
+    { id: 14, name: 'Orange', image: require('../../assets/images/corporates/14.webp') },
+    { id: 15, name: 'Al-Salam Future Academy', image: require('../../assets/images/corporates/15.webp') },
+    { id: 16, name: 'Dar Al Fouad Hospitals', image: require('../../assets/images/corporates/16.webp') },
+    { id: 17, name: 'El Kersh Cars', image: require('../../assets/images/corporates/17.webp') },
   ];
 
   // Case studies data
@@ -111,21 +110,21 @@ const fAndBClients = [
       title: 'Buffalo Burger - 5th Settlement',
       category: 'Commercial',
       description: 'A comprehensive glazing solution for this popular restaurant chain, featuring custom storefront systems and interior glass partitions.',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/commercial/Buffalo burger - 5th settlement/thumb.webp'
+      thumbnail: '/photos/commercial/buffalo-burger-5th-settlement/thumb.webp'
     },
     {
       id: 'geidia-hq-el-mokattam',
-      title: 'Geidia HQ - El Mokattam',
+      title: 'Geidea HQ - El Mokattam',
       category: 'Administrative',
       description: 'Comprehensive glass facade and interior solutions for this corporate headquarters, featuring modern office spaces and premium architectural elements.',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/administrative/Geidia HQ - El mokattam/thumb.webp'
+      thumbnail: '/photos/administrative/geidia-hq-el-mokattam/thumb.webp'
     },
     {
       id: 'villa-307-kattameya-dunes',
       title: 'Villa 307 - Kattameya Dunes',
       category: 'Residential',
       description: 'Custom glass railings, shower enclosures, and decorative glass elements for this luxury villa project.',
-      thumbnail: 'https://raw.githubusercontent.com/basmala-mohsen-111/epic/refs/heads/main/photos/residential/Villa 307 - kattameya dunes/thumb.webp'
+      thumbnail: '/photos/residential/villa-307-kattameya-dunes/thumb.webp'
     },
   ];
 
@@ -194,11 +193,12 @@ const fAndBClients = [
                 <motion.div
                   key={`${client.id}-2`}
                   className="logo-item"
+                  aria-hidden="true"
                   variants={itemVariants}
                   whileHover={{ scale: 1.05 }}
                 >
                   <div className="logo-placeholder">
-                    <img src={client.image} alt={client.name} decoding="async" onError={(e) => {
+                    <img src={client.image} alt="" decoding="async" onError={(e) => {
                       (e.currentTarget.closest('.logo-item') as HTMLElement)!.style.display = 'none';
                     }} />
                   </div>
@@ -246,11 +246,12 @@ const fAndBClients = [
                 <motion.div
                   key={`${client.id}-2`}
                   className="logo-item"
+                  aria-hidden="true"
                   variants={itemVariants}
                   whileHover={{ scale: 1.05 }}
                 >
                   <div className="logo-placeholder">
-                    <img src={client.image} alt={client.name} decoding="async" onError={(e) => {
+                    <img src={client.image} alt="" decoding="async" onError={(e) => {
                       (e.currentTarget.closest('.logo-item') as HTMLElement)!.style.display = 'none';
                     }} />
                   </div>
@@ -298,11 +299,12 @@ const fAndBClients = [
                 <motion.div
                   key={`${client.id}-2`}
                   className="logo-item"
+                  aria-hidden="true"
                   variants={itemVariants}
                   whileHover={{ scale: 1.05 }}
                 >
                   <div className="logo-placeholder">
-                    <img src={client.image} alt={client.name} decoding="async" onError={(e) => {
+                    <img src={client.image} alt="" decoding="async" onError={(e) => {
                       (e.currentTarget.closest('.logo-item') as HTMLElement)!.style.display = 'none';
                     }} />
                   </div>
@@ -341,7 +343,7 @@ const fAndBClients = [
                 transition={{ duration: 0.6 }}
               >
                 <div className="case-study-image">
-                  <img src={study.thumbnail} alt={study.title} />
+                  <img src={study.thumbnail} alt={`${study.title} – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
                   <div className="category-tag">{study.category}</div>
                 </div>
                 <div className="case-study-content">

@@ -18,6 +18,8 @@ export const BUSINESS = {
   phone: '+201066776950',
   phoneDisplay: '+20 10 6677 6950',
   phoneLocal: '01066776950',
+  // Receives the contact form messages.
+  whatsapp: '201515023718',
   email: 'info@epic-egypt.com',
   address: {
     street: 'Building 19, El Narges Buildings, 4th floor, Fifth Settlement',
@@ -220,6 +222,8 @@ const NAME_FIXES: Record<string, string> = {
   'laser gallery': 'Laser Gallery',
   'izmir': 'Izmir',
   'gas cool': 'Gas Cool',
+  'geidia': 'Geidea',
+  'lazorde': "L'azurde",
   'u venus sales office': 'U Venus Sales Office',
 };
 
@@ -252,8 +256,8 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-// data.json URLs contain raw spaces; encode them once so they are valid in og:image and JSON-LD.
-const safeUrl = (u?: string) => (u ? encodeURI(decodeURI(u)) : '');
+// Project photos live in public/photos. Meta tags and JSON-LD need the full URL.
+export const absoluteUrl = (src: string) => (src.startsWith('/') ? `${SITE_URL}${src}` : src);
 
 export const PROJECTS: Project[] = Object.entries(projectData as Record<string, Record<string, any>>).flatMap(
   ([category, items]) =>
@@ -264,8 +268,8 @@ export const PROJECTS: Project[] = Object.entries(projectData as Record<string, 
       slug: slugify(key),
       legacyId: `${category}-${key.replace(/\s+/g, '-').toLowerCase()}`,
       name: prettyName(key),
-      thumbnail: safeUrl(data.thumbnail),
-      images: (data.images || []).map(safeUrl),
+      thumbnail: data.thumbnail,
+      images: data.images || [],
     }))
 );
 

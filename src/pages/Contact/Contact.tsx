@@ -1,26 +1,21 @@
-import React, { useState, useRef, memo } from 'react';
+import React, { useState, useRef, memo, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import Map, { MapRef } from '../../components/Map/Map';
+import type { MapRef } from '../../components/Map/Map';
 import Seo from '../../seo/Seo';
-import { BUSINESS, breadcrumbSchema } from '../../seo/site';
+import { BUSINESS, SERVICES, breadcrumbSchema } from '../../seo/site';
 import './Contact.scss';
+
+// The map library is heavy, so only this page loads it.
+const Map = lazy(() => import('../../components/Map/Map'));
+
+type Channel = 'whatsapp' | 'email';
+
+const EMPTY_FORM = { name: '', email: '', phone: '', company: '', message: '', projectType: SERVICES[0].title };
 
 const Contact: React.FC = () => {
   // Form state
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    message: '',
-    projectType: 'Glass Facades'
-  });
-  
-  const [formStatus, setFormStatus] = useState({
-    submitted: false,
-    error: false,
-    message: ''
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [openedIn, setOpenedIn] = useState<Channel | null>(null);
 
   // Map ref
   const mapRef = useRef<MapRef>(null);
@@ -67,35 +62,39 @@ const Contact: React.FC = () => {
     }));
   };
   
-  // Handle form submission
-  const handleSubmit = (e: React.FormEvent) => {
+  // The site has no server, so the message is handed to WhatsApp or the visitor's
+  // email app, already written. The visitor presses send there.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    // Simulate form submission
-    setFormStatus({
-      submitted: true,
-      error: false,
-      message: 'Thank you for your message! We will get back to you soon.'
-    });
-    
-    // Reset form after submission
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      message: '',
-      projectType: 'Glass Facades'
-    });
-    
-    // Reset form status after 5 seconds
-    setTimeout(() => {
-      setFormStatus({
-        submitted: false,
-        error: false,
-        message: ''
-      });
-    }, 5000);
+    const button = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const channel: Channel = button?.value === 'email' ? 'email' : 'whatsapp';
+
+    const details = [
+      `Name: ${formData.name}`,
+      formData.phone && `Phone: ${formData.phone}`,
+      formData.email && `Email: ${formData.email}`,
+      formData.company && `Company: ${formData.company}`,
+      `Project type: ${formData.projectType}`,
+    ].filter(Boolean);
+    const text = `${details.join('\n')}\n\n${formData.message}`;
+
+    const url =
+      channel === 'whatsapp'
+        ? `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`
+        : `mailto:${BUSINESS.email}?subject=${encodeURIComponent(`Website inquiry: ${formData.projectType}`)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+
+    // Same key events as the contact links (see public/index.html); no form content is sent.
+    (window as any).gtag?.('event', channel === 'whatsapp' ? 'click_whatsapp' : 'click_email', { link_text: 'Contact form' });
+
+    if (channel === 'whatsapp') {
+      const tab = window.open(url, '_blank');
+      if (tab) tab.opener = null;
+      else window.location.href = url;
+    } else {
+      window.location.href = url;
+    }
+    // Keep what was typed, in case the app did not open.
+    setOpenedIn(channel);
   };
 
   // Handle map centering
@@ -182,11 +181,14 @@ const Contact: React.FC = () => {
             {/* Contact Form */}
             <motion.div className="form-container" variants={itemVariants}>
               <h3>Send Us a Message</h3>
-              <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+              <p>Fill out the form, then send it on WhatsApp or by email.</p>
               
-              {formStatus.submitted && (
-                <div className={`form-message ${formStatus.error ? 'error' : 'success'}`}>
-                  {formStatus.message}
+              {openedIn && (
+                <div className="form-message success" role="status">
+                  {openedIn === 'whatsapp' ? 'WhatsApp should now be open with your message.' : 'Your email app should now be open with your message.'}{' '}
+                  <strong>Press send there to deliver it.</strong> If nothing opened, call{' '}
+                  <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLocal}</a> or email{' '}
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
                 </div>
               )}
               
@@ -205,14 +207,13 @@ const Contact: React.FC = () => {
                 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="email">Email Address *</label>
+                    <label htmlFor="email">Email Address</label>
                     <input 
                       type="email" 
                       id="email" 
                       name="email" 
                       value={formData.email} 
                       onChange={handleChange} 
-                      required 
                     />
                   </div>
                   
@@ -247,10 +248,9 @@ const Contact: React.FC = () => {
                     value={formData.projectType} 
                     onChange={handleChange}
                   >
-                    <option value="Glass Facades">Glass Facades</option>
-                    <option value="Aluminum Structures">Aluminum Structures</option>
-                    <option value="Interior Glass">Interior Glass</option>
-                    <option value="Custom Projects">Custom Projects</option>
+                    {SERVICES.map((s) => (
+                      <option key={s.slug} value={s.title}>{s.title}</option>
+                    ))}
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -267,7 +267,10 @@ const Contact: React.FC = () => {
                   ></textarea>
                 </div>
                 
-                <button type="submit" className="btn btn-primary">Send Message</button>
+                <div className="form-actions">
+                  <button type="submit" value="whatsapp" className="btn btn-primary">Send on WhatsApp</button>
+                  <button type="submit" value="email" className="btn btn-outline">Send by Email</button>
+                </div>
               </form>
             </motion.div>
             
@@ -282,7 +285,9 @@ const Contact: React.FC = () => {
                   <i className="fas fa-crosshairs"></i> Center Map
                 </button>
               </div>
-              <Map ref={mapRef} center={[30.00175, 31.4607778]} zoom={15} />
+              <Suspense fallback={<div className="map-container" />}>
+                <Map ref={mapRef} center={[30.00175, 31.4607778]} zoom={15} />
+              </Suspense>
             </motion.div>
           </div>
         </div>

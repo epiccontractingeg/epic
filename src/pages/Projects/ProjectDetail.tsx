@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Seo from '../../seo/Seo';
-import { findProject, projectPath, breadcrumbSchema, SITE_URL } from '../../seo/site';
+import { findProject, projectPath, breadcrumbSchema, absoluteUrl, SITE_URL } from '../../seo/site';
 import './Projects.scss';
 
 const ProjectDetail: React.FC = () => {
@@ -41,7 +41,7 @@ const ProjectDetail: React.FC = () => {
         title={`${project.name} – ${project.categoryLabel} Project`}
         description={description}
         path={path}
-        image={project.thumbnail}
+        image={absoluteUrl(project.thumbnail)}
         type="article"
         jsonLd={[
           {
@@ -51,7 +51,7 @@ const ProjectDetail: React.FC = () => {
             url: `${SITE_URL}${path}/`,
             genre: `${project.categoryLabel} project`,
             creator: { '@id': `${SITE_URL}/#business` },
-            image: images.map((src) => ({ '@type': 'ImageObject', contentUrl: src, caption: project.name })),
+            image: images.map((src) => ({ '@type': 'ImageObject', contentUrl: absoluteUrl(src), caption: project.name })),
           },
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -81,9 +81,8 @@ const ProjectDetail: React.FC = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          {project.images.length > 0 ? (
             <div className="images-grid">
-              {project.images.map((image: string, index: number) => (
+              {images.map((image: string, index: number) => (
                 <motion.div
                   key={index}
                   className="gallery-image"
@@ -100,11 +99,6 @@ const ProjectDetail: React.FC = () => {
                 </motion.div>
               ))}
             </div>
-          ) : (
-            <div className="no-images">
-              <p>No additional images available for this project.</p>
-            </div>
-          )}
         </motion.div>
 
         <p className="project-back">

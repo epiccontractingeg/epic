@@ -177,7 +177,7 @@ const Home: React.FC = () => {
                 3
               </div>
               <h3>Aluminum Systems</h3>
-              <p>Including sliding, hinged and folding doors, windows and slim partions.</p>
+              <p>Including sliding, hinged and folding doors, windows and slim partitions.</p>
               <Link to="/services/aluminum-systems" className="service-link" aria-label="Learn More">Learn More</Link>
             </motion.div>
 
@@ -500,7 +500,7 @@ const Home: React.FC = () => {
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
               >
                 <div className="project-image">
-                  <img src={project.thumbnail} alt={` – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
+                  <img src={project.thumbnail} alt={`${project.title} – glass & aluminum project by EPIC`} loading="lazy" decoding="async" />
                   <div className="project-overlay">
                     <Link to={project.href} className="btn btn-primary">View Project</Link>
                   </div>
@@ -559,7 +559,8 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}      <section className="section cta">
+      {/* CTA Section */}
+      <section className="section cta">
         <div className="container">
           <motion.div 
             className="cta-content"

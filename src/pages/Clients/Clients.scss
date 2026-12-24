@@ -70,8 +70,7 @@
       .slide-track {
         animation: scroll 40s linear infinite;
         display: flex;
-        gap: 16px; // Add spacing between items
-        width: calc(216px * 22); // For 22 items: 200px item + 16px gap
+        width: max-content; // Two copies of the logos, any number of them
         will-change: transform; // Optimize animation performance
       }
       
@@ -79,14 +78,11 @@
         height: 120px;
         width: 200px;
         flex: none;
+        margin-right: 16px; // Margin, not gap, so -50% is exactly one copy
       }
       
       @media (min-width: $breakpoint-md) {
         height: 140px;
-        
-        .slide-track {
-          width: calc(266px * 22); // 250px item + 16px gap
-        }
         
         .logo-item {
           height: 140px;
@@ -276,6 +272,6 @@
     transform: translateX(0); 
   }
   100% { 
-    transform: translateX(calc(-100% + 1200px)); // Move to show all items before looping
+    transform: translateX(-50%); // One full copy, so the loop has no jump
   }
 }

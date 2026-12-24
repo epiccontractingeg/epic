@@ -42,6 +42,7 @@ const Map = forwardRef<MapRef, MapProps>(({
         ref={mapRef}
         center={center}
         zoom={zoom}
+        scrollWheelZoom={false}
         style={{ height: '100%', width: '100%', borderRadius: '8px' }}
         className="map-leaflet"
       >

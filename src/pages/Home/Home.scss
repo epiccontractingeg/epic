@@ -443,6 +443,13 @@
           justify-content: center;
           opacity: 0;
           transition: $transition-normal;
+          
+          // The whole photo opens the project (touch screens have no hover)
+          a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+          }
         }
         
         &:hover .project-overlay {

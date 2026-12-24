@@ -160,7 +160,7 @@
         
         &.success {
           background-color: rgba(#4CAF50, 0.1);
-          color: #4CAF50;
+          color: #2e7d32;
           border: 1px solid rgba(#4CAF50, 0.3);
         }
         
@@ -172,6 +172,12 @@
       }
       
       form {
+        .form-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $spacing-sm;
+        }
+        
         .form-row {
           display: grid;
           grid-template-columns: 1fr;

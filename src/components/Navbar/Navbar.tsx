@@ -7,6 +7,9 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  // Real URLs end with "/", and sub-pages (a service, a project) belong to their section.
+  const current = location.pathname.replace(/\/+$/, '') || '/';
+  const isActive = (path: string) => current === path || (path !== '/' && current.startsWith(`${path}/`));
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -108,7 +111,7 @@ const Navbar: React.FC = () => {
             <motion.div key={index} variants={linkVariants}>
               <Link 
                 to={link.path} 
-                className={location.pathname === link.path ? 'active' : ''}
+                className={isActive(link.path) ? 'active' : ''}
               >
                 {link.label}
               </Link>
@@ -117,14 +120,17 @@ const Navbar: React.FC = () => {
         </nav>
 
         {/* Mobile Menu Toggle */}
-        <div 
-          className={`navbar-toggle ${isOpen ? 'open' : ''}`} 
+        <button
+          type="button"
+          className={`navbar-toggle ${isOpen ? 'open' : ''}`}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
         >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
       </div>
 
       {/* Mobile Navigation */}
@@ -141,7 +147,7 @@ const Navbar: React.FC = () => {
               <motion.div key={index} variants={mobileLinkVariants}>
                 <Link 
                   to={link.path} 
-                  className={location.pathname === link.path ? 'active' : ''}
+                  className={isActive(link.path) ? 'active' : ''}
                 >
                   {link.label}
                 </Link>

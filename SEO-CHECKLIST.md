@@ -45,9 +45,9 @@
 - خلّي الاسم والعنوان والتليفون متطابقين بالحرف في كل مكان.
 
 ### 6. محتوى بيكبّر الترتيب مع الوقت
-- صفحة لكل مشروع جديد (أضفه في `src/data.json` وابني الموقع تاني، وهيدخل الـ sitemap لوحده).
-- نصوص `alt` لصور لوجوهات العملاء في صفحة Clients لسه "Client 1، Client 2…". محتاجة أسماء البراندات الحقيقية.
-- فورم التواصل في صفحة Contact مش بيبعت الرسايل لأي حد (بيظهر "Thank you" بس). لازم يتربط بإيميل أو WhatsApp.
+- صفحة لكل مشروع جديد: حط الصور (webp) في `public/photos/<category>/<project>/`، ومساراتها في `src/data.json`، وابني الموقع تاني، وهيدخل الـ sitemap لوحده. خلّي الـ thumb عرضه 800px والصور لحد 1600px.
+- لوجو عميل جديد: ضيفه في `src/pages/Clients/Clients.tsx` باسم البراند الحقيقي.
+- فورم التواصل بيفتح واتساب (`BUSINESS.whatsapp` في `src/seo/site.ts`، دلوقتي 01515023718) أو إيميل الزائر على info@epic-egypt.com والرسالة مكتوبة جاهزة، والزائر هو اللي بيدوس إرسال.
 
 ## Google Analytics 4
 - الحساب: epic.contracting.eg@gmail.com. الـ Property: epic-egypt.com، والـ Measurement ID: `G-Q557Q15EZK`.
